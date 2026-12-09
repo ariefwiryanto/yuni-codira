@@ -1,0 +1,5 @@
+node_modules/
+api/yuni.db
+api/uploads/
+.env
+*.log

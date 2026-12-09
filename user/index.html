@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yunilia — Konsultan Psikologi AI</title>
+  <meta name="description" content="Konsultasi psikologi dengan Yunilia, AI konsultan psikologi 24/7.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yunilia AI">
+  <meta property="og:title" content="Yunilia — Konsultan Psikologi AI">
+  <meta property="og:description" content="Konsultasi psikologi 24/7 dengan Yunilia AI — berbasis pengetahuan psikolog profesional.">
+  <meta property="og:url" content="https://yunilia.codira.id/user/">
+  <meta property="og:image" content="https://yunilia.codira.id/assets/img/og-card-v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://yunilia.codira.id/assets/img/og-card-v2.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261209h">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+  .sidebar-menu-item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;color:var(--gray-700);text-decoration:none;font-size:14px;font-weight:500;transition:background .15s}
+  .sidebar-menu-item:hover{background:var(--gray-100)}
+  .dash-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:900;display:none;align-items:center;justify-content:center}
+  .dash-overlay.open{display:flex}
+  .dash-panel{background:#fff;border-radius:20px;width:94%;max-width:560px;max-height:85vh;overflow-y:auto;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.2);position:relative;transition:max-width .2s}
+  .dash-panel.wide{max-width:900px}
+  .dash-panel-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid var(--gray-100);position:sticky;top:0;background:#fff;border-radius:20px 20px 0 0;z-index:2}
+  .dash-panel-header h2{font-size:18px;font-weight:700;margin:0;color:var(--gray-900)}
+  .dash-panel-close{background:none;border:none;cursor:pointer;padding:4px;border-radius:8px;color:var(--gray-400)}
+  .dash-panel-close:hover{background:var(--gray-100);color:var(--gray-700)}
+  .dash-panel-body{padding:24px}
+  .dp-card{background:var(--gray-50,#F9FAFB);border-radius:14px;padding:20px;margin-bottom:16px}
+  .dp-card h3{font-size:15px;font-weight:600;margin:0 0 14px;color:var(--gray-800)}
+  .dp-bar-wrap{margin-bottom:16px}
+  .dp-bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+  .dp-bar-label span:first-child{font-weight:600;color:var(--gray-700)}
+  .dp-bar-label span:last-child{color:var(--gray-400)}
+  .dp-bar{height:10px;background:var(--gray-100);border-radius:5px;overflow:hidden}
+  .dp-bar-fill{height:100%;border-radius:5px;background:var(--primary,#5B2EE6);transition:width .4s}
+  .dp-bar-fill.mid{background:#F59E0B}
+  .dp-bar-fill.high{background:#EF4444}
+  .dp-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .dp-stat{background:#fff;border-radius:10px;padding:14px;text-align:center}
+  .dp-stat-num{font-size:22px;font-weight:700;color:var(--primary,#5B2EE6)}
+  .dp-stat-label{font-size:12px;color:var(--gray-400);margin-top:2px}
+  .dp-plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+  @media(max-width:800px){.dp-plans{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.dp-plans{grid-template-columns:1fr}}
+  .dp-plan{border:2px solid var(--gray-200);border-radius:16px;padding:22px 18px;text-align:left;transition:border-color .2s,box-shadow .2s;position:relative;display:flex;flex-direction:column}
+  .dp-plan:hover{border-color:var(--primary,#5B2EE6);box-shadow:0 4px 20px rgba(91,46,230,.1)}
+  .dp-plan.popular{border-color:var(--primary,#5B2EE6);box-shadow:0 4px 24px rgba(91,46,230,.15)}
+  .dp-plan-badge{position:absolute;top:-11px;right:14px;background:var(--primary,#5B2EE6);color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:8px}
+  .dp-plan-current{position:absolute;top:-11px;right:14px;background:#F3E8FF;color:var(--primary,#5B2EE6);font-size:11px;font-weight:600;padding:3px 10px;border-radius:8px;border:1px solid var(--primary,#5B2EE6)}
+  .dp-plan h4{font-size:17px;font-weight:800;margin:0 0 2px;color:var(--gray-900)}
+  .dp-plan .dp-price{font-size:15px;font-weight:600;color:var(--gray-500);margin:0 0 10px}
+  .dp-plan .dp-tagline{font-size:13px;font-style:italic;color:var(--gray-400);margin:0 0 12px;line-height:1.4}
+  .dp-plan ul{list-style:none;text-align:left;margin:0 0 16px;padding:0;font-size:13px;color:var(--gray-600);flex:1}
+  .dp-plan ul li{padding:4px 0}
+  .dp-plan ul li::before{content:"✓ ";color:#22C55E;font-weight:700}
+  .dp-plan-btn{display:block;width:100%;padding:11px 0;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all .2s;text-align:center}
+  .dp-plan-btn.primary{background:linear-gradient(135deg,#5B2EE6,#7C5CFC);color:#fff}
+  .dp-plan-btn.primary:hover{background:linear-gradient(135deg,#4A25C4,#6B4AE8);box-shadow:0 4px 12px rgba(91,46,230,.3)}
+  .dp-plan-btn.outline{background:transparent;color:var(--primary,#5B2EE6);border:2px solid var(--gray-200)}
+  .dp-plan-btn.outline:hover{border-color:var(--primary,#5B2EE6);background:rgba(91,46,230,.04)}
+  .dp-plan-btn.current{background:var(--gray-100);color:var(--gray-500);cursor:default}
+  .dp-form-row{margin-bottom:14px}
+  .dp-form-row label{display:block;font-size:13px;font-weight:500;color:var(--gray-400);margin-bottom:5px}
+  .dp-form-row input,.dp-form-row select{width:100%;padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;transition:border-color .2s}
+  .dp-form-row input:focus,.dp-form-row select:focus{outline:none;border-color:var(--primary,#5B2EE6)}
+  .dp-form-row input[disabled]{background:var(--gray-50,#F9FAFB);color:var(--gray-400)}
+  .dp-danger{border-left:3px solid #EF4444}
+  .quota-warning{text-align:center;padding:10px 16px;margin:8px auto;max-width:480px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:12px;font-size:13px;color:#9A3412;line-height:1.5}
+  .quota-warning a{color:var(--primary,#5B2EE6);font-weight:600;text-decoration:underline}
+  .topup-preset{flex:1;min-width:80px;padding:12px 8px;border:2px solid var(--gray-200,#E5E7EB);border-radius:12px;background:#fff;cursor:pointer;font-size:14px;font-weight:600;color:var(--gray-700);transition:all .2s;text-align:center;font-family:inherit}
+  .topup-preset:hover{border-color:var(--primary,#5B2EE6);background:#F3E8FF}
+  .topup-preset small{font-weight:400;color:var(--gray-400);font-size:12px}
+  </style>
+
+</head>
+<body>
+
+
+<div class="chat-layout">
+
+  <!-- Mobile sidebar overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeMobileSidebar()"></div>
+
+  <!-- Sidebar -->
+  <aside class="chat-sidebar" id="chat-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">Y</div>
+      <span class="sidebar-brand">Yunilia AI</span>
+    </div>
+
+    <button class="sidebar-new-btn" onclick="startNewChat()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Percakapan baru
+    </button>
+
+    <div class="sidebar-section-title">PERCAKAPAN</div>
+    <div class="sidebar-conversations" id="sidebar-conversations"></div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-menu" id="sidebar-menu" style="display:none;padding:0 12px 8px">
+        <a href="#" onclick="showDashPanel('usage');return false" class="sidebar-menu-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px;flex-shrink:0"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          Pemakaian
+        </a>
+        <a href="#" onclick="document.getElementById('pricing-modal').classList.add('open');return false" class="sidebar-menu-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px;flex-shrink:0"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Langganan
+        </a>
+        <a href="#" onclick="showDashPanel('settings');return false" class="sidebar-menu-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px;flex-shrink:0"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Pengaturan
+        </a>
+        <a href="#" onclick="logoutUser();return false" class="sidebar-menu-item" style="color:var(--gray-400)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px;flex-shrink:0"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar
+        </a>
+      </div>
+      <div class="sidebar-user" onclick="toggleSidebarMenu()" style="cursor:pointer">
+        <div class="sidebar-user-avatar">A</div>
+        <div>
+          <div class="sidebar-user-name">Pengguna</div>
+          <div class="sidebar-user-plan">Free</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main chat area -->
+  <div class="chat-main">
+
+    <!-- Mobile hamburger -->
+    <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="openMobileSidebar()" style="display:none;position:fixed;top:12px;left:12px;z-index:900;background:#fff;border:1px solid var(--gray-200,#E5E7EB);border-radius:10px;padding:8px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1);align-items:center;justify-content:center">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:22px;height:22px"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+
+    <div class="chat-welcome">
+      <!-- Avatar -->
+      <div class="chat-welcome-avatar">
+        <img src="../assets/img/yuni-avatar.jpg" alt="Yunilia" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#ECE6FF,#5B2EE6)';this.parentElement.innerHTML+='<span style=&quot;font-size:56px;font-weight:700;color:#fff;display:grid;place-items:center;width:100%;height:100%;&quot;>Y</span>'">
+        <span class="online-dot"></span>
+      </div>
+
+      <!-- Greeting -->
+      <h1>Halo, aku Yunilia</h1>
+      <div class="chat-welcome-info">
+        <span>Yunilia</span>
+        <svg class="verified" viewBox="0 0 24 24" fill="#5B2EE6"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="#5B2EE6" stroke-width="1.5" fill="none"/><path d="M9 12l2 2 4-4" stroke="#5B2EE6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="color:var(--gray-500)">· Konsultan Psikologi AI</span>
+      </div>
+
+      <p class="chat-welcome-desc">Yunilia hadir untuk membantu kamu memahami diri sendiri lebih baik. Dari pengembangan diri, hubungan, karir, sampai kesejahteraan mental — ceritakan apa pun yang kamu rasakan.</p>
+
+      <!-- Action buttons -->
+      <div class="chat-welcome-actions">
+        <button class="chat-action-btn" onclick="document.getElementById('pricing-modal').classList.add('open')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          Paket langganan
+        </button>
+        <button class="chat-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Beri masukan
+        </button>
+      </div>
+
+      <!-- Input box (welcome state) -->
+      <div class="chat-input-wrap welcome-input">
+        <div class="chat-input-box">
+          <input type="text" placeholder="Ceritakan apa yang kamu rasakan…" id="chat-input">
+          <button class="send-btn" id="send-btn" title="Kirim">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Suggested questions -->
+      <div class="chat-suggestions">
+        <div class="chat-suggestions-header">
+          <span>Coba tanyakan</span>
+          <button onclick="shuffleSuggestions()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+            Ganti
+          </button>
+        </div>
+        <div class="chat-suggestions-grid" id="suggestions-grid">
+          <button class="chat-suggestion-btn">Aku sering merasa cemas tanpa alasan yang jelas. Apa yang sebenarnya terjadi dan bagaimana cara mengatasinya?</button>
+          <button class="chat-suggestion-btn">Bagaimana cara mengenali kekuatan dan kelemahan diri sendiri agar bisa lebih percaya diri?</button>
+          <button class="chat-suggestion-btn">Aku bingung memilih antara passion dan karir yang stabil. Bagaimana cara mengambil keputusan yang tepat?</button>
+          <button class="chat-suggestion-btn">Hubunganku dengan orang tua sering tegang. Bagaimana cara berkomunikasi yang lebih baik dengan mereka?</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat toolbar -->
+    <div id="chat-toolbar" style="display:none;padding:8px 16px;text-align:right;flex-shrink:0">
+      <button onclick="downloadChatPdf()" style="background:#5B2EE6;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:600;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:7px" title="Download riwayat chat sebagai PDF">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Riwayat Chat (PDF)
+      </button>
+    </div>
+
+    <!-- Chat messages -->
+    <div class="chat-messages" id="chat-messages"></div>
+
+    <!-- Input box (chat state, fixed bottom) -->
+    <div class="chat-input-wrap chat-input-fixed" id="chat-input-fixed">
+      <div class="chat-input-box">
+        <input type="text" placeholder="Ceritakan apa yang kamu rasakan…" id="chat-input-2">
+        <button class="send-btn" id="send-btn-2" title="Kirim">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Pricing Modal -->
+<div class="modal-overlay" id="pricing-modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="document.getElementById('pricing-modal').classList.remove('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <h2 class="modal-title">Pilih Paket Langganan</h2>
+    <p class="modal-subtitle">Pilih salah satu paket di bawah ini untuk mendapatkan akses lebih ke konsultan AI kita</p>
+
+    <div class="pricing-grid">
+
+      <!-- FREE Trial -->
+      <div class="pricing-card">
+        <span class="pricing-card-current">Paket kamu</span>
+        <div class="pricing-name">FREE Trial</div>
+        <div class="pricing-price">Rp0</div>
+        <div class="pricing-tagline">Coba dulu, tanpa komitmen</div>
+        <ul class="pricing-features">
+          <li>15 balasan Yunilia/bulan</li>
+          <li>Riwayat chat tersimpan</li>
+          <li>Respon 24/7</li>
+        </ul>
+        <button class="pricing-select-btn outline">Paket kamu</button>
+      </div>
+
+      <!-- BASIC -->
+      <div class="pricing-card">
+        <div class="pricing-name">Paket BASIC</div>
+        <div class="pricing-price">Rp99.000<small>/bulan</small></div>
+        <div class="pricing-tagline">Cocok untuk kamu yang ingin coba konsultasi dulu</div>
+        <ul class="pricing-features">
+          <li>300 balasan Yunilia/bulan</li>
+          <li>Riwayat chat tersimpan</li>
+          <li>Respon 24/7</li>
+        </ul>
+        <button class="pricing-select-btn primary" onclick="document.getElementById('pricing-modal').classList.remove('open');pilihPaket('BASIC')">Pilih</button>
+      </div>
+
+      <!-- PRO -->
+      <div class="pricing-card popular">
+        <span class="pricing-badge">Paling populer</span>
+        <div class="pricing-name">Paket PRO</div>
+        <div class="pricing-price">Rp299.000<small>/bulan</small></div>
+        <div class="pricing-tagline">Terbaik untuk kamu yang serius ingin memahami diri dan berkembang</div>
+        <ul class="pricing-features">
+          <li>1.000 balasan Yunilia/bulan</li>
+          <li>Riwayat chat tersimpan</li>
+          <li>Respon 24/7</li>
+        </ul>
+        <button class="pricing-select-btn primary" onclick="document.getElementById('pricing-modal').classList.remove('open');pilihPaket('PRO')">Pilih</button>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="pricing-card">
+        <div class="pricing-name">Paket PREMIUM</div>
+        <div class="pricing-price">Rp549.000<small>/bulan</small></div>
+        <div class="pricing-tagline">Cocok buat kamu yang mau jadikan Yunilia sebagai pendamping utama</div>
+        <ul class="pricing-features">
+          <li>2.000 balasan Yunilia/bulan</li>
+          <li>Riwayat chat tersimpan</li>
+          <li>Respon 24/7</li>
+        </ul>
+        <button class="pricing-select-btn primary" onclick="document.getElementById('pricing-modal').classList.remove('open');pilihPaket('PREMIUM')">Pilih</button>
+      </div>
+
+    </div>
+    <p style="text-align:center;margin:20px 0 0;font-size:14px;color:var(--gray-500)">Butuh balasan tambahan? <a href="#" onclick="document.getElementById('pricing-modal').classList.remove('open');showTopup();return false" style="color:var(--primary,#5B2EE6);font-weight:600;text-decoration:underline">Topup balasan — Rp750/balasan</a></p>
+  </div>
+</div>
+
+<!-- Topup Modal -->
+<div class="modal-overlay" id="topup-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-content" style="max-width:420px;padding:32px">
+    <button class="modal-close" onclick="document.getElementById('topup-modal').classList.remove('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <h2 class="modal-title" style="font-size:20px">Topup Balasan</h2>
+    <p style="color:var(--gray-500);margin:0 0 20px;font-size:14px">Tambah balasan Yunilialia kapan saja. Rp750 per balasan.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      <button class="topup-preset" onclick="setTopupQty(10)">10 balasan<br><small>Rp7.500</small></button>
+      <button class="topup-preset" onclick="setTopupQty(50)">50 balasan<br><small>Rp37.500</small></button>
+      <button class="topup-preset" onclick="setTopupQty(100)">100 balasan<br><small>Rp75.000</small></button>
+      <button class="topup-preset" onclick="setTopupQty(200)">200 balasan<br><small>Rp150.000</small></button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+      <label style="font-size:14px;color:var(--gray-600);white-space:nowrap">Jumlah:</label>
+      <input type="number" id="topup-qty" min="1" value="50" style="flex:1;padding:10px 12px;border:1px solid var(--gray-200);border-radius:10px;font-size:16px" oninput="updateTopupTotal()">
+      <span style="font-size:14px;color:var(--gray-500)">balasan</span>
+    </div>
+    <div style="text-align:right;font-size:18px;font-weight:600;color:var(--gray-900);margin-bottom:20px">
+      Total: <span id="topup-total">Rp37.500</span>
+    </div>
+    <button class="pricing-select-btn primary" id="topup-pay-btn" style="width:100%;padding:14px" onclick="doTopup()">Bayar Topup</button>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal-content" style="max-width:440px;text-align:center;padding:48px 32px">
+    <button class="modal-close" onclick="document.getElementById('login-modal').classList.remove('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ECE6FF,#5B2EE6);margin:0 auto 20px;display:grid;place-items:center">
+      <img src="../assets/img/yuni-avatar.jpg" alt="Yunilia" style="width:64px;height:64px;border-radius:50%;object-fit:cover" onerror="this.style.display='none'">
+    </div>
+    <h2 id="login-modal-title" style="margin:0 0 8px;font-size:22px;color:var(--gray-900)">Lanjutkan dengan login</h2>
+    <p id="login-modal-desc" style="margin:0 0 24px;color:var(--gray-500);font-size:15px;line-height:1.5">Kamu sudah mencoba 3 pesan gratis. Login untuk melanjutkan percakapan, menyimpan riwayat, dan mengakses semua fitur.</p>
+    <div id="g-signin-btn" style="display:flex;justify-content:center"></div>
+    <p style="margin:16px 0 0;color:var(--gray-400);font-size:12px">Gratis, tanpa kartu kredit</p>
+    <button id="login-modal-skip" style="display:none;margin:12px auto 0;background:none;border:none;color:var(--gray-400);font-size:13px;cursor:pointer;text-decoration:underline" onclick="document.getElementById('login-modal').classList.remove('open')">Lanjutkan tanpa login</button>
+  </div>
+</div>
+
+<script>
+const chatInput = document.getElementById('chat-input');
+const chatInput2 = document.getElementById('chat-input-2');
+const sendBtn = document.getElementById('send-btn');
+const sendBtn2 = document.getElementById('send-btn-2');
+const chatMessages = document.getElementById('chat-messages');
+const chatWelcome = document.querySelector('.chat-welcome');
+const welcomeInput = document.querySelector('.welcome-input');
+const fixedInput = document.getElementById('chat-input-fixed');
+const chatHistory = [];
+
+chatMessages.addEventListener('click', function(e) {
+  const btn = e.target.closest('.msg-actions button');
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const title = btn.getAttribute('title');
+  if (title === 'Suka') likeMsg(btn);
+  else if (title === 'Laporkan') reportMsg(btn);
+  else if (title === 'Salin') copyMsg(btn);
+});
+let isChatActive = false;
+
+const FREE_MSG_LIMIT = 3;
+let currentUser = JSON.parse(localStorage.getItem('yuni-user') || 'null');
+let googleClientId = '';
+
+function linkify(text) {
+  return text.replace(/kode\.codira\.id/g, '<a href="https://kode.codira.id" target="_blank" style="color:#5B2EE6;text-decoration:underline;font-weight:600">kode.codira.id</a>');
+}
+
+function isLoggedIn() { return !!currentUser; }
+
+function getAnonMsgCount() { return parseInt(localStorage.getItem('yuni-anon-msgs') || '0'); }
+function incrementAnonMsgCount() { const c = getAnonMsgCount() + 1; localStorage.setItem('yuni-anon-msgs', c); return c; }
+
+function updateSidebarUser() {
+  const nameEl = document.querySelector('.sidebar-user-name');
+  const planEl = document.querySelector('.sidebar-user-plan');
+  const avatarEl = document.querySelector('.sidebar-user-avatar');
+  const menuEl = document.getElementById('sidebar-menu');
+  if (currentUser) {
+    nameEl.textContent = currentUser.name || 'Pengguna';
+    planEl.textContent = 'Free';
+    if (currentUser.picture) avatarEl.innerHTML = `<img src="${currentUser.picture}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+    else avatarEl.textContent = (currentUser.name || 'P')[0].toUpperCase();
+  } else {
+    nameEl.textContent = 'Pengguna';
+    planEl.textContent = 'Free';
+    avatarEl.textContent = 'A';
+    if (menuEl) menuEl.style.display = 'none';
+  }
+}
+
+function openMobileSidebar() {
+  document.getElementById('chat-sidebar').classList.add('open');
+  document.getElementById('sidebar-overlay').classList.add('open');
+}
+function closeMobileSidebar() {
+  document.getElementById('chat-sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+function toggleSidebarMenu() {
+  if (!isLoggedIn()) { document.getElementById('pricing-modal').classList.add('open'); return; }
+  const m = document.getElementById('sidebar-menu');
+  if (m) m.style.display = m.style.display === 'none' ? '' : 'none';
+}
+
+function logoutUser() {
+  currentUser = null;
+  localStorage.removeItem('yuni-user');
+  localStorage.removeItem('yuni-user-id');
+  localStorage.removeItem('yuni-anon-msgs');
+  updateSidebarUser();
+  location.reload();
+}
+
+function parseJwt(token) {
+  const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  return JSON.parse(decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
+}
+
+async function handleGoogleCredential(response) {
+  const payload = parseJwt(response.credential);
+  currentUser = { name: payload.name, email: payload.email, picture: payload.picture, sub: payload.sub };
+  localStorage.setItem('yuni-user', JSON.stringify(currentUser));
+  localStorage.setItem('yuni-user-id', 'g_' + payload.sub);
+  localStorage.setItem('yuni-has-account', '1');
+  document.cookie = 'yunilia_has_account=1;domain=.codira.id;path=/;max-age=31536000;SameSite=Lax;Secure';
+  try {
+    const reg = await fetch('/api/user/register', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user_id: 'g_' + payload.sub, name: payload.name, email: payload.email, picture: payload.picture })
+    });
+    const regData = await reg.json();
+    if (reg.status === 403) { alert(regData.error || 'Akun dinonaktifkan'); logoutUser(); return; }
+  } catch(e) { console.error('register error', e); }
+  const oldSid = sessionStorage.getItem('yuni-chat-session');
+  if (oldSid && !oldSid.startsWith('g_')) {
+    sessionStorage.removeItem('yuni-chat-session');
+    chatHistory.length = 0;
+  }
+  document.getElementById('login-modal').classList.remove('open');
+  updateSidebarUser();
+  loadSidebarChats();
+  chatInput2.focus();
+}
+
+async function initGoogleAuth() {
+  try {
+    const r = await fetch('/api/config');
+    const cfg = await r.json();
+    googleClientId = cfg.googleClientId;
+    if (!googleClientId) return;
+    const waitGsi = () => new Promise(resolve => {
+      if (window.google?.accounts?.id) return resolve();
+      const check = setInterval(() => { if (window.google?.accounts?.id) { clearInterval(check); resolve(); } }, 200);
+      setTimeout(() => { clearInterval(check); resolve(); }, 5000);
+    });
+    await waitGsi();
+    if (!window.google?.accounts?.id) return;
+    google.accounts.id.initialize({ client_id: googleClientId, callback: handleGoogleCredential, auto_select: false });
+    google.accounts.id.renderButton(document.getElementById('g-signin-btn'), {
+      type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', width: 280, locale: 'id'
+    });
+  } catch {}
+}
+
+function showLoginGate(exhausted) {
+  if (exhausted) {
+    document.getElementById('login-modal-title').textContent = 'Lanjutkan dengan login';
+    document.getElementById('login-modal-desc').textContent = 'Kamu sudah mencoba ' + FREE_MSG_LIMIT + ' pesan gratis. Login untuk melanjutkan percakapan, menyimpan riwayat, dan mengakses semua fitur.';
+    document.getElementById('login-modal-skip').style.display = 'none';
+  } else {
+    document.getElementById('login-modal-title').textContent = 'Login untuk mulai';
+    document.getElementById('login-modal-desc').textContent = 'Login untuk memulai konsultasi, menyimpan riwayat percakapan, dan mengakses semua fitur Yunilia.';
+    document.getElementById('login-modal-skip').style.display = 'block';
+  }
+  document.getElementById('login-modal').classList.add('open');
+}
+
+function showWelcomeBack() {
+  document.getElementById('login-modal-title').textContent = 'Selamat datang kembali! 👋';
+  document.getElementById('login-modal-desc').textContent = 'Login untuk melanjutkan percakapan dan mengakses riwayat konsultasimu.';
+  document.getElementById('login-modal-skip').style.display = 'block';
+  document.getElementById('login-modal').classList.add('open');
+}
+
+function getActiveInput() { return isChatActive ? chatInput2 : chatInput; }
+
+function activateChat() {
+  if (isChatActive) return;
+  isChatActive = true;
+  if (chatWelcome) chatWelcome.style.display = 'none';
+  if (welcomeInput) welcomeInput.style.display = 'none';
+  fixedInput.style.display = 'flex';
+  chatMessages.style.display = 'flex';
+  chatInput2.focus();
+}
+
+[chatInput, chatInput2].forEach(inp => {
+  inp?.addEventListener('input', () => {
+    const btn = inp === chatInput ? sendBtn : sendBtn2;
+    btn.classList.toggle('active', inp.value.trim().length > 0);
+  });
+  inp?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && inp.value.trim()) sendMessage();
+  });
+});
+
+[sendBtn, sendBtn2].forEach((btn, i) => {
+  btn?.addEventListener('click', () => {
+    const inp = i === 0 ? chatInput : chatInput2;
+    if (inp.value.trim()) sendMessage();
+  });
+});
+
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('chat-suggestion-btn')) {
+    const inp = getActiveInput();
+    inp.value = e.target.textContent;
+    sendMessage();
+  }
+});
+
+const yuniReplies = [
+  "Terima kasih sudah berbagi. Aku mengerti perasaanmu, dan itu sangat wajar. Coba ceritakan lebih lanjut — apa yang paling mengganggu pikiranmu saat ini?",
+  "Aku senang kamu mau terbuka. Perasaan seperti ini sering dialami banyak orang. Mari kita coba pahami bersama — kapan pertama kali kamu merasakannya?",
+  "Aku di sini untuk mendengarkan. Dari yang kamu ceritakan, sepertinya ada beberapa hal yang perlu kita urai satu per satu. Mau mulai dari mana?",
+  "Itu pertanyaan yang bagus dan penting. Mengenali diri sendiri adalah langkah awal yang luar biasa. Yuk kita eksplorasi lebih dalam bersama.",
+  "Perasaanmu valid. Tidak ada yang salah dengan merasakan itu. Aku ingin membantu kamu menemukan cara yang tepat untuk menghadapinya.",
+  "Aku memahami situasimu. Hal seperti ini memang bisa terasa berat, tapi kamu tidak sendirian. Apa yang sudah kamu coba lakukan sejauh ini?",
+];
+
+function getSessionId() {
+  const params = new URLSearchParams(window.location.search);
+  let sid = params.get('session') || sessionStorage.getItem('yuni-chat-session');
+  if (!sid) {
+    let uid = localStorage.getItem('yuni-user-id');
+    if (!uid) { uid = 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2,8); localStorage.setItem('yuni-user-id', uid); }
+    sid = uid + '_' + Date.now();
+    sessionStorage.setItem('yuni-chat-session', sid);
+  }
+  return sid;
+}
+
+async function sendMessage() {
+  const inp = getActiveInput();
+  const text = inp.value.trim();
+  if (!text) return;
+
+  if (!isLoggedIn()) {
+    const count = getAnonMsgCount();
+    if (count >= FREE_MSG_LIMIT) {
+      showLoginGate(true);
+      return;
+    }
+  }
+
+  activateChat();
+
+  // User message
+  chatMessages.innerHTML += `<div class="chat-msg user"><div class="chat-bubble user">${escapeHtml(text)}${userCopyBtn(text)}</div></div>`;
+  inp.value = '';
+  sendBtn.classList.remove('active');
+  sendBtn2.classList.remove('active');
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+
+  if (!isLoggedIn()) incrementAnonMsgCount();
+
+  // Yuni typing indicator
+  const typingId = 'typing-' + Date.now();
+  chatMessages.innerHTML += `<div class="chat-msg bot" id="${typingId}"><div class="chat-avatar-small"><img src="../assets/img/yuni-avatar.jpg" alt="Y" onerror="this.style.display='none';this.parentElement.textContent='Y'"></div><div class="chat-bubble bot typing"><span></span><span></span><span></span></div></div>`;
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+
+  // Yuni reply via API (streaming)
+  chatHistory.push({ role: 'user', content: text });
+
+  try {
+    const resp = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: chatHistory, session_id: getSessionId() })
+    });
+
+    const el = document.getElementById(typingId);
+    if (!el) return;
+
+    if (!resp.ok) {
+      let fallback;
+      if (resp.status === 429) {
+        try { const err = await resp.json(); fallback = err.message || 'Kuota balasan bulan ini habis.'; } catch { fallback = 'Kuota balasan bulan ini habis.'; }
+        fallback += '<br><a href="#" onclick="document.getElementById(\'pricing-modal\').classList.add(\'open\');return false" style="color:var(--primary,#5B2EE6);text-decoration:underline">Upgrade paket</a> atau <a href="#" onclick="showTopup();return false" style="color:var(--primary,#5B2EE6);text-decoration:underline">Topup balasan</a>';
+      } else {
+        fallback = yuniReplies[Math.floor(Math.random() * yuniReplies.length)];
+      }
+      el.innerHTML = `<div class="chat-avatar-small"><img src="../assets/img/yuni-avatar.jpg" alt="Y" onerror="this.style.display='none';this.parentElement.textContent='Y'"></div><div class="chat-bubble bot">${fallback}${botActions()}</div>`;
+      if (resp.status !== 429) chatHistory.push({ role: 'assistant', content: fallback });
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return;
+    }
+
+    let fullReply = '';
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let bubbleHtml = '';
+
+    el.innerHTML = `<div class="chat-avatar-small"><img src="../assets/img/yuni-avatar.jpg" alt="Y" onerror="this.style.display='none';this.parentElement.textContent='Y'"></div><div class="chat-bubble bot" id="bubble-${typingId}"></div>`;
+    const bubble = document.getElementById('bubble-' + typingId);
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const chunk = decoder.decode(value);
+      const lines = chunk.split('\n');
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const data = line.slice(6);
+        if (data === '[DONE]') continue;
+        try {
+          const evt = JSON.parse(data);
+          if (evt.text) {
+            fullReply += evt.text;
+            bubble.innerHTML = linkify(fullReply.replace(/\n/g, '<br>'));
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+          }
+          if (evt.quota && evt.quota.remaining >= 0 && evt.quota.remaining < 5) {
+            setTimeout(() => {
+              const warn = document.createElement('div');
+              warn.className = 'quota-warning';
+              warn.innerHTML = `⚠️ Sisa balasan kamu tinggal <strong>${evt.quota.remaining}</strong>. <a href="#" onclick="document.getElementById('pricing-modal').classList.add('open');return false">Upgrade</a> atau <a href="#" onclick="showTopup();return false">topup balasan</a>.`;
+              chatMessages.appendChild(warn);
+              chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 300);
+          }
+        } catch {}
+      }
+    }
+
+    const audioBtn = audioEnabled ? `<button class="audio-play-btn" onclick="playAudio(this, this.dataset.text)" data-text="${fullReply.replace(/"/g, '&quot;')}" title="Dengarkan balasan suara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg></button>` : '';
+    bubble.innerHTML = linkify(fullReply.replace(/\n/g, '<br>')) + audioBtn + botActions();
+    chatHistory.push({ role: 'assistant', content: fullReply });
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    updateChatToolbar();
+    loadSidebarChats();
+
+  } catch (err) {
+    const el = document.getElementById(typingId);
+    if (el) {
+      const fallback = yuniReplies[Math.floor(Math.random() * yuniReplies.length)];
+      el.innerHTML = `<div class="chat-avatar-small"><img src="../assets/img/yuni-avatar.jpg" alt="Y" onerror="this.style.display='none';this.parentElement.textContent='Y'"></div><div class="chat-bubble bot">${fallback}</div>`;
+      chatHistory.push({ role: 'assistant', content: fallback });
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  }
+}
+
+function playAudio(btn, text) {
+  text = text || btn.dataset.text;
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    btn.classList.remove('playing');
+    return;
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'id-ID';
+  utter.rate = 0.95;
+  utter.pitch = 1.1;
+  const voices = window.speechSynthesis.getVoices();
+  const idVoice = voices.find(v => v.lang.startsWith('id')) || voices.find(v => v.lang.startsWith('ms'));
+  if (idVoice) utter.voice = idVoice;
+  btn.classList.add('playing');
+  utter.onend = () => btn.classList.remove('playing');
+  utter.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utter);
+}
+window.speechSynthesis?.getVoices();
+
+function escapeHtml(t) {
+  const d = document.createElement('div');
+  d.textContent = t;
+  return d.innerHTML;
+}
+function botActions() {
+  return `<div class="msg-actions"><button onclick="likeMsg(this)" title="Suka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 00-6 0v1.5"/><path d="M5.5 11h3v8h-3a1 1 0 01-1-1v-6a1 1 0 011-1z"/><path d="M8.5 19h6.1a2 2 0 001.9-1.4l1.4-4.2a1 1 0 00-1-1.4H13l.6-2.8A1 1 0 0012.6 8L8.5 12.5"/></svg> Suka</button><button onclick="reportMsg(this)" title="Laporkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.2L2.4 17a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.2a2 2 0 00-3.4 0z"/></svg> Laporkan</button></div>`;
+}
+function userCopyBtn(text) {
+  return `<div class="msg-actions"><button onclick="copyMsg(this)" data-text="${text.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" title="Salin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Salin</button></div>`;
+}
+function likeMsg(btn) {
+  btn.classList.toggle('liked');
+  btn.querySelector('svg').setAttribute('fill', btn.classList.contains('liked') ? 'currentColor' : 'none');
+}
+function reportMsg(btn) {
+  const bubble = btn.closest('.chat-bubble');
+  const clone = bubble.cloneNode(true);
+  clone.querySelectorAll('.msg-actions,.audio-play-btn').forEach(a => a.remove());
+  const msgText = clone.innerText.substring(0, 500);
+  window._reportBtn = btn;
+  window._reportText = msgText;
+  document.getElementById('report-preview').textContent = msgText.substring(0, 120) + (msgText.length > 120 ? '...' : '');
+  document.getElementById('report-ai-note').innerHTML = '';
+  document.getElementById('report-other-input').value = '';
+  document.getElementById('report-other-input').style.display = 'none';
+  document.querySelectorAll('#report-modal input[name="report-reason"]').forEach(r => r.checked = false);
+  document.getElementById('report-modal').classList.add('open');
+  // AI assessment
+  fetch('/api/check-response', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ text: msgText }) })
+    .then(r => r.json()).then(d => {
+      if (d.note) document.getElementById('report-ai-note').innerHTML = '<strong>Catatan AI:</strong> ' + d.note;
+    }).catch(()=>{});
+}
+function submitReport() {
+  const reason = document.querySelector('#report-modal input[name="report-reason"]:checked');
+  if (!reason) { alert('Pilih alasan terlebih dahulu'); return; }
+  let reasonText = reason.value;
+  if (reasonText === 'lainnya') {
+    reasonText = document.getElementById('report-other-input').value.trim();
+    if (!reasonText) { alert('Tulis alasan Anda'); return; }
+  }
+  fetch('/api/report', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ text: window._reportText, reason: reasonText, session_id: getSessionId() }) }).catch(()=>{});
+  if (window._reportBtn) {
+    const b = window._reportBtn;
+    b.innerHTML = '&#10003; Dilaporkan';
+    b.disabled = true;
+    b.style.color = '#EF4444';
+  }
+  document.getElementById('report-modal').classList.remove('open');
+}
+function closeReportModal() { document.getElementById('report-modal').classList.remove('open'); }
+function copyMsg(btn) {
+  const text = btn.getAttribute('data-text');
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polyline points="20 6 9 17 4 12"/></svg>Disalin';
+    setTimeout(() => btn.innerHTML = orig, 1500);
+  });
+}
+
+function updateChatToolbar() {
+  const tb = document.getElementById('chat-toolbar');
+  if (tb) tb.style.display = chatHistory.length > 0 ? '' : 'none';
+}
+
+function downloadChatPdf() {
+  if (!chatHistory.length) return;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+  const timeStr = now.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+  let rows = '';
+  for (const m of chatHistory) {
+    const name = m.role === 'user' ? 'Kamu' : 'Yunilia';
+    const color = m.role === 'user' ? '#5B2EE6' : '#374151';
+    const bg = m.role === 'user' ? '#F3F0FF' : '#F9FAFB';
+    const text = m.content.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+    rows += `<div class="msg" style="background:${bg}">
+      <div class="msg-name" style="color:${color}">${name}</div>
+      <div class="msg-text">${text}</div>
+    </div>`;
+  }
+  const firstMsg = chatHistory.find(m => m.role === 'user');
+  const chatTitle = firstMsg ? firstMsg.content.slice(0, 50).replace(/[<>&"]/g, '') : 'Konsultasi';
+  const fileDate = now.toISOString().slice(0,10);
+  const avatarUrl = 'https://yunilia.codira.id/assets/img/yuni-avatar.jpg';
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Yunilia - ${chatTitle} - ${fileDate}</title>
+<style>
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+@page{margin:10mm 12mm 12mm}
+body{font-family:'Segoe UI',system-ui,sans-serif;max-width:700px;margin:0 auto;padding:0 16px;color:#1F2937}
+table{width:100%;border-collapse:collapse}
+thead{display:table-header-group}
+thead td{padding:0 0 14px}
+tfoot{display:table-footer-group}
+tfoot td{padding:10px 0 0}
+.hdr-banner{background:linear-gradient(135deg,#24097A 0%,#5B2EE6 52%,#A21CAF 100%);border-radius:12px;padding:18px 28px;display:flex;align-items:center;gap:18px}
+.hdr-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.3);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.hdr-title{font-size:22px;font-weight:700;color:#C6F432;margin:0}
+.hdr-sub{font-size:13px;color:rgba(255,255,255,.85);margin:2px 0 0}
+.hdr-link{font-size:11px;color:rgba(255,255,255,.55);margin:3px 0 0}
+.msg{margin-bottom:10px;padding:12px 16px;border-radius:10px;page-break-inside:avoid}
+.msg-name{font-weight:600;font-size:11px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.msg-text{font-size:12.5px;line-height:1.7;color:#1F2937;text-align:justify}
+.ftr{border-top:1px solid #E5E7EB;padding-top:8px;text-align:center;font-size:9.5px;color:#9CA3AF}
+</style></head>
+<body>
+<table><thead><tr><td>
+  <div class="hdr-banner">
+    <img class="hdr-avatar" src="${avatarUrl}" alt="Yunilia">
+    <div>
+      <div class="hdr-title">Yunilia</div>
+      <div class="hdr-sub">Konsultan Psikologi AI</div>
+      <div class="hdr-link">yunilia.codira.id · ${dateStr}</div>
+    </div>
+  </div>
+</td></tr></thead>
+<tfoot><tr><td>
+  <div class="ftr">yunilia.codira.id · Yunilia adalah AI dan bukan pengganti konsultasi profesional</div>
+</td></tr></tfoot>
+<tbody><tr><td style="padding-top:16px">
+${rows}
+</td></tr></tbody></table>
+</body></html>`;
+  const blob = new Blob([html], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const w = window.open(url, '_blank');
+  if (w) {
+    w.onload = () => { setTimeout(() => { w.print(); URL.revokeObjectURL(url); }, 300); };
+  } else {
+    const a = document.createElement('a');
+    a.href = url; a.download = 'Riwayat-Yunilia-' + now.toISOString().slice(0,10) + '.html';
+    a.click(); URL.revokeObjectURL(url);
+  }
+}
+
+// Close modal on overlay click
+document.getElementById('pricing-modal')?.addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('open');
+});
+
+// Shuffle suggestions
+const allSuggestions = [
+  "Aku sering merasa cemas tanpa alasan yang jelas. Apa yang sebenarnya terjadi dan bagaimana cara mengatasinya?",
+  "Bagaimana cara mengenali kekuatan dan kelemahan diri sendiri agar bisa lebih percaya diri?",
+  "Aku bingung memilih antara passion dan karir yang stabil. Bagaimana cara mengambil keputusan yang tepat?",
+  "Hubunganku dengan orang tua sering tegang. Bagaimana cara berkomunikasi yang lebih baik dengan mereka?",
+  "Aku merasa burnout dengan pekerjaan tapi takut resign. Apa yang harus aku lakukan?",
+  "Bagaimana cara mengatasi overthinking yang sering mengganggu tidur dan produktivitas?",
+  "Aku sering membandingkan diri dengan orang lain di media sosial. Bagaimana cara berhenti?",
+  "Bagaimana cara membangun kebiasaan baik dan konsisten menjalankannya?",
+  "Aku merasa kehilangan motivasi hidup akhir-akhir ini. Apa langkah pertama yang bisa aku ambil?",
+  "Bagaimana cara menghadapi penolakan tanpa merasa down berkepanjangan?",
+  "Aku sulit mengatakan 'tidak' pada orang lain. Bagaimana cara menetapkan batasan yang sehat?",
+  "Apa tanda-tanda bahwa aku perlu bantuan profesional untuk kesehatan mentalku?"
+];
+
+function shuffleSuggestions() {
+  const grid = document.getElementById('suggestions-grid');
+  const shuffled = [...allSuggestions].sort(() => Math.random() - 0.5).slice(0, 4);
+  grid.innerHTML = shuffled.map(s => `<button class="chat-suggestion-btn">${s}</button>`).join('');
+}
+
+let audioEnabled = true;
+async function loadSiteSettings() {
+  try {
+    const r = await fetch('/api/settings');
+    const s = await r.json();
+    audioEnabled = s.audio_enabled !== '0';
+    if (!audioEnabled) document.querySelectorAll('.audio-play-btn').forEach(b => b.style.display = 'none');
+  } catch {}
+}
+
+// Init
+updateSidebarUser();
+initGoogleAuth().then(() => {
+  if (!isLoggedIn()) showLoginGate(getAnonMsgCount() >= FREE_MSG_LIMIT);
+});
+loadSidebarChats();
+updateChatToolbar();
+loadSiteSettings();
+document.getElementById('login-modal')?.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+
+// --- Sidebar chat history ---
+function truncate(str, len) { return str && str.length > len ? str.slice(0, len) + '…' : (str || ''); }
+
+function timeAgo(d) {
+  if (!d) return '';
+  const utc = new Date(d.replace(' ','T') + 'Z');
+  const diff = Date.now() - utc.getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'Baru saja';
+  if (mins < 60) return mins + 'm lalu';
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + 'j lalu';
+  const days = Math.floor(hrs / 24);
+  if (days < 7) return days + 'h lalu';
+  return utc.toLocaleDateString('id-ID', { day:'numeric', month:'short' });
+}
+
+function renderSidebarChats(chats) {
+  const container = document.getElementById('sidebar-conversations');
+  const currentSid = getSessionId();
+  let html = '';
+  for (const c of chats) {
+    const isActive = c.session_id === currentSid;
+    const title = truncate(c.first_msg || c.last_msg || 'Percakapan baru', 40);
+    const sub = c.msg_count ? c.msg_count + ' pesan · ' + timeAgo(c.updated_at) : 'Belum ada pesan';
+    html += `<div class="sidebar-conv-item${isActive ? ' active' : ''}" onclick="loadChat('${c.session_id}')" title="${(c.first_msg||'').replace(/"/g,'&quot;')}">
+      <div class="sidebar-conv-label">${escapeHtml(title)}</div><div class="sidebar-conv-sub"><span>${c.msg_count || 0} pesan</span><span style="color:var(--muted)">·</span><span>${timeAgo(c.updated_at)}</span></div></div>`;
+  }
+  if (!chats.length) {
+    html = `<div class="sidebar-conv-item active"><div><div class="sidebar-conv-label">Percakapan baru</div><div class="sidebar-conv-sub">Belum ada pesan</div></div></div>`;
+  }
+  container.innerHTML = html;
+}
+
+async function loadSidebarChats() {
+  if (!isLoggedIn()) {
+    renderSidebarChats([]);
+    return;
+  }
+  try {
+    const data = await dashApi('/user/chats');
+    const chats = data.chats || [];
+    if (!chats.length || !chats.find(c => c.session_id === getSessionId())) {
+      chats.unshift({ session_id: getSessionId(), first_msg: null, last_msg: null, msg_count: 0, updated_at: null, status: 'aktif' });
+    }
+    renderSidebarChats(chats);
+  } catch { renderSidebarChats([]); }
+}
+
+async function loadChat(sessionId) {
+  closeMobileSidebar();
+  if (sessionId === getSessionId()) return;
+  sessionStorage.setItem('yuni-chat-session', sessionId);
+  chatHistory.length = 0;
+  chatMessages.innerHTML = '';
+  activateChat();
+  try {
+    const data = await dashApi('/user/chats/' + encodeURIComponent(sessionId) + '/messages');
+    const msgs = data.messages || [];
+    for (const m of msgs) {
+      chatHistory.push({ role: m.role, content: m.content });
+      if (m.role === 'user') {
+        chatMessages.innerHTML += `<div class="chat-msg user"><div class="chat-bubble user">${escapeHtml(m.content)}${userCopyBtn(m.content)}</div></div>`;
+      } else {
+        const audioBtn = audioEnabled ? `<button class="audio-play-btn" onclick="playAudio(this, this.dataset.text)" data-text="${m.content.replace(/"/g, '&quot;')}" title="Dengarkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button>` : '';
+        chatMessages.innerHTML += `<div class="chat-msg bot"><div class="chat-avatar-small"><img src="../assets/img/yuni-avatar.jpg" alt="Y" onerror="this.style.display='none';this.parentElement.textContent='Y'"></div><div class="chat-bubble bot">${linkify(m.content.replace(/\n/g,'<br>'))}${audioBtn}${botActions()}</div></div>`;
+      }
+    }
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    updateChatToolbar();
+  } catch(e) { console.error(e); }
+  loadSidebarChats();
+}
+
+function startNewChat() {
+  sessionStorage.removeItem('yuni-chat-session');
+  location.href = '/user/';
+}
+
+// --- Dashboard panels ---
+function getUserId() { return localStorage.getItem('yuni-user-id') || ''; }
+function getPrefs() { try { return JSON.parse(localStorage.getItem('yuni-prefs') || '{}'); } catch { return {}; } }
+
+async function dashApi(path) {
+  const r = await fetch('/api' + path, { headers: { 'X-User-Id': getUserId() } });
+  return r.json();
+}
+
+function closeDashPanel() {
+  document.getElementById('dash-overlay').classList.remove('open');
+  document.querySelector('.dash-panel').classList.remove('wide');
+}
+
+function showDashPanel(tab) {
+  const overlay = document.getElementById('dash-overlay');
+  const title = document.getElementById('dash-panel-title');
+  const body = document.getElementById('dash-panel-body');
+  document.querySelector('.dash-panel').classList.remove('wide');
+
+  if (tab === 'usage') {
+    title.textContent = 'Pemakaian';
+    body.innerHTML = `
+      <div class="dp-card">
+        <h3>Kuota Balasan Yunilia</h3>
+        <div class="dp-bar-wrap">
+          <div class="dp-bar-label"><span id="dp-used">Memuat...</span><span id="dp-limit"></span></div>
+          <div class="dp-bar"><div class="dp-bar-fill" id="dp-bar-fill" style="width:0%"></div></div>
+        </div>
+        <div class="dp-stats" style="margin-top:14px">
+          <div class="dp-stat"><div class="dp-stat-num" id="dp-remaining">—</div><div class="dp-stat-label">Balasan tersisa</div></div>
+          <div class="dp-stat"><div class="dp-stat-num" id="dp-this-month">—</div><div class="dp-stat-label">Terpakai bulan ini</div></div>
+          <div class="dp-stat"><div class="dp-stat-num" id="dp-total-replies">—</div><div class="dp-stat-label">Total balasan</div></div>
+          <div class="dp-stat"><div class="dp-stat-num" id="dp-reset">—</div><div class="dp-stat-label">Reset kuota</div></div>
+        </div>
+      </div>`;
+    overlay.classList.add('open');
+    loadDashUsage();
+
+  } else if (tab === 'subscription') {
+    title.textContent = 'Pilih Paket Langganan';
+    document.querySelector('.dash-panel').classList.add('wide');
+    body.innerHTML = `
+      <p style="text-align:center;color:var(--gray-400);font-size:14px;margin:0 0 20px">Pilih paket yang sesuai kebutuhanmu</p>
+      <div class="dp-plans">
+        <div class="dp-plan" id="dp-plan-free">
+          <h4>FREE Trial</h4>
+          <div class="dp-price">Rp0</div>
+          <div class="dp-tagline">Coba dulu, tanpa komitmen</div>
+          <ul><li>15 balasan Yunilia/bulan</li><li>Riwayat chat tersimpan</li><li>Respon 24/7</li></ul>
+          <button class="dp-plan-btn current" id="dp-btn-free">Paket kamu</button>
+        </div>
+        <div class="dp-plan" id="dp-plan-basic">
+          <h4>Paket BASIC</h4>
+          <div class="dp-price">Rp99.000<small>/bulan</small></div>
+          <div class="dp-tagline">Cocok untuk kamu yang ingin coba konsultasi dulu</div>
+          <ul><li>300 balasan Yunilia/bulan</li><li>Riwayat chat tersimpan</li><li>Respon 24/7</li></ul>
+          <button class="dp-plan-btn outline" onclick="pilihPaket('BASIC')">Pilih</button>
+        </div>
+        <div class="dp-plan popular" id="dp-plan-pro">
+          <span class="dp-plan-badge">Paling populer</span>
+          <h4>Paket PRO</h4>
+          <div class="dp-price">Rp299.000<small>/bulan</small></div>
+          <div class="dp-tagline">Terbaik untuk kamu yang serius ingin memahami diri dan berkembang</div>
+          <ul><li>1.000 balasan Yunilia/bulan</li><li>Riwayat chat tersimpan</li><li>Respon 24/7</li></ul>
+          <button class="dp-plan-btn primary" onclick="pilihPaket('PRO')">Pilih</button>
+        </div>
+        <div class="dp-plan" id="dp-plan-premium">
+          <h4>Paket PREMIUM</h4>
+          <div class="dp-price">Rp549.000<small>/bulan</small></div>
+          <div class="dp-tagline">Cocok buat kamu yang mau jadikan Yunilia sebagai pendamping utama</div>
+          <ul><li>2.000 balasan Yunilia/bulan</li><li>Riwayat chat tersimpan</li><li>Respon 24/7</li></ul>
+          <button class="dp-plan-btn primary" onclick="pilihPaket('PREMIUM')">Pilih</button>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:18px">
+        <p style="font-size:13px;color:var(--gray-400)">Butuh paket untuk tim atau organisasi? <a href="mailto:info@codira.id?subject=Paket Organisasi Yunilia" style="color:var(--primary,#5B2EE6);text-decoration:underline">Hubungi kami</a></p>
+      </div>`;
+    overlay.classList.add('open');
+    loadDashSubscription();
+
+  } else if (tab === 'settings') {
+    title.textContent = 'Pengaturan';
+    const prefs = getPrefs();
+    body.innerHTML = `
+      <div class="dp-card">
+        <h3>Akun Google</h3>
+        <div class="dp-form-row"><label>Email</label><input type="email" value="${currentUser?.email||''}" disabled></div>
+        <div class="dp-form-row"><label>Nama</label><input type="text" value="${currentUser?.name||''}" disabled></div>
+      </div>
+      <div class="dp-card">
+        <h3>Preferensi Konsultasi</h3>
+        <div class="dp-form-row"><label>Nama panggilan (opsional)</label><input type="text" id="dp-nickname" placeholder="Nama panggilan kamu" value="${prefs.nickname||''}"></div>
+        <div class="dp-form-row"><label>Panggilan dari Yunilia</label>
+          <select id="dp-pronoun"><option value="kamu"${prefs.pronoun==='kamu'?' selected':''}>Kamu</option><option value="kakak"${prefs.pronoun==='kakak'?' selected':''}>Kakak</option><option value="bapak"${prefs.pronoun==='bapak'?' selected':''}>Bapak</option><option value="ibu"${prefs.pronoun==='ibu'?' selected':''}>Ibu</option></select>
+        </div>
+        <div class="dp-form-row"><label>Topik utama</label>
+          <select id="dp-topic"><option value="">Belum ditentukan</option><option value="personal"${prefs.topic==='personal'?' selected':''}>Konseling pribadi</option><option value="karir"${prefs.topic==='karir'?' selected':''}>Karir & pekerjaan</option><option value="sdm"${prefs.topic==='sdm'?' selected':''}>SDM / HR</option><option value="pendidikan"${prefs.topic==='pendidikan'?' selected':''}>Pendidikan & belajar</option><option value="keluarga"${prefs.topic==='keluarga'?' selected':''}>Keluarga & parenting</option></select>
+        </div>
+        <button class="dp-plan-btn primary" onclick="saveDashPrefs()">Simpan Preferensi</button>
+      </div>
+      <div class="dp-card dp-danger">
+        <h3>Hapus Data</h3>
+        <p style="color:var(--gray-400);font-size:14px;margin-bottom:14px">Menghapus semua riwayat konsultasi dan data profilmu. Tidak bisa dibatalkan.</p>
+        <button class="dp-plan-btn outline" style="color:#EF4444;border-color:#EF4444" onclick="deleteDashData()">Hapus Semua Data Saya</button>
+      </div>`;
+    overlay.classList.add('open');
+  }
+}
+
+async function loadDashUsage() {
+  try {
+    const data = await dashApi('/user/usage');
+    const u = data.usage || {};
+    const limit = u.limit || 15;
+    const used = u.repliesThisMonth || 0;
+    const remaining = Math.max(limit - used, 0);
+    const pct = Math.min((used / limit) * 100, 100);
+    document.getElementById('dp-used').textContent = used + ' balasan terpakai';
+    document.getElementById('dp-limit').textContent = 'dari ' + limit + ' balasan ' + (u.plan === 'free' ? 'gratis' : u.plan);
+    document.getElementById('dp-remaining').textContent = remaining;
+    document.getElementById('dp-this-month').textContent = used;
+    document.getElementById('dp-total-replies').textContent = u.totalReplies || 0;
+    const resetDate = u.resetDate ? new Date(u.resetDate) : (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + 1, 1); })();
+    document.getElementById('dp-reset').textContent = resetDate.toLocaleDateString('id-ID', { day:'numeric', month:'short' });
+    const bar = document.getElementById('dp-bar-fill');
+    bar.style.width = pct + '%';
+    if (pct >= 80) bar.classList.add('high');
+    else if (pct >= 50) bar.classList.add('mid');
+  } catch(e) { console.error(e); }
+}
+
+async function loadDashSubscription() {
+  try {
+    const data = await dashApi('/user/subscription');
+    const plan = data.plan || 'free';
+    const planMap = { free: 'dp-plan-free', basic: 'dp-plan-basic', pro: 'dp-plan-pro', premium: 'dp-plan-premium' };
+    const activeId = planMap[plan];
+    if (activeId) {
+      const el = document.getElementById(activeId);
+      if (el) {
+        const oldBadge = el.querySelector('.dp-plan-badge');
+        if (oldBadge) oldBadge.remove();
+        const badge = document.createElement('span');
+        badge.className = 'dp-plan-current';
+        badge.textContent = 'Paket kamu';
+        el.prepend(badge);
+        const btn = el.querySelector('.dp-plan-btn');
+        if (btn) { btn.className = 'dp-plan-btn current'; btn.textContent = 'Paket kamu'; btn.onclick = null; }
+      }
+    }
+  } catch(e) {}
+}
+
+function loadSnapJs(clientKey) {
+  return new Promise((resolve) => {
+    if (window.snap) return resolve(true);
+    const existing = document.getElementById('snap-midtrans');
+    if (existing) { existing.remove(); }
+    const s = document.createElement('script');
+    s.id = 'snap-midtrans';
+    s.src = clientKey?.startsWith('Mid-client-') ? 'https://app.midtrans.com/snap/snap.js' : 'https://app.sandbox.midtrans.com/snap/snap.js';
+    s.setAttribute('data-client-key', clientKey);
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.head.appendChild(s);
+  });
+}
+
+async function pilihPaket(plan) {
+  if (!isLoggedIn()) { document.getElementById('pricing-modal').classList.add('open'); return; }
+  const btn = event.target;
+  const origText = btn.textContent;
+  btn.textContent = 'Memproses...';
+  btn.disabled = true;
+  try {
+    const resp = await fetch('/api/payment/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ plan, user_id: getUserId(), name: currentUser?.name || '', email: currentUser?.email || '' })
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data.snap_token) { alert(data.error || 'Gagal membuat transaksi'); btn.textContent = origText; btn.disabled = false; return; }
+    const loaded = await loadSnapJs(data.client_key);
+    if (!loaded || !window.snap) { alert('Gagal memuat halaman pembayaran. Coba lagi.'); btn.textContent = origText; btn.disabled = false; return; }
+    window.snap.pay(data.snap_token, {
+      onSuccess: () => { alert('Pembayaran berhasil! Paket kamu telah diupgrade.'); closeDashPanel(); location.reload(); },
+      onPending: () => { alert('Pembayaran pending. Silakan selesaikan pembayaran.'); btn.textContent = origText; btn.disabled = false; },
+      onError: () => { alert('Pembayaran gagal. Silakan coba lagi.'); btn.textContent = origText; btn.disabled = false; },
+      onClose: () => { btn.textContent = origText; btn.disabled = false; }
+    });
+  } catch(e) { console.error(e); alert('Terjadi kesalahan: ' + e.message); btn.textContent = origText; btn.disabled = false; }
+}
+
+function saveDashPrefs() {
+  const prefs = {
+    nickname: document.getElementById('dp-nickname').value.trim(),
+    pronoun: document.getElementById('dp-pronoun').value,
+    topic: document.getElementById('dp-topic').value,
+  };
+  localStorage.setItem('yuni-prefs', JSON.stringify(prefs));
+  alert('Preferensi tersimpan!');
+}
+
+function deleteDashData() {
+  if (!confirm('Yakin ingin menghapus semua data konsultasi? Tindakan ini tidak bisa dibatalkan.')) return;
+  if (!confirm('Benar-benar yakin? Semua riwayat chat akan dihapus permanen.')) return;
+  fetch('/api/user/delete', { method:'DELETE', headers:{'X-User-Id': getUserId()} })
+    .then(() => {
+      localStorage.removeItem('yuni-user');
+      localStorage.removeItem('yuni-user-id');
+      localStorage.removeItem('yuni-prefs');
+      alert('Semua data telah dihapus.');
+      location.reload();
+    }).catch(() => alert('Gagal menghapus data.'));
+}
+
+document.getElementById('dash-overlay')?.addEventListener('click', function(e) { if (e.target === this) closeDashPanel(); });
+
+function showTopup() {
+  if (!isLoggedIn()) { document.getElementById('login-modal').classList.add('open'); return; }
+  document.getElementById('topup-modal').classList.add('open');
+  updateTopupTotal();
+}
+function setTopupQty(n) {
+  document.getElementById('topup-qty').value = n;
+  updateTopupTotal();
+}
+function updateTopupTotal() {
+  const qty = parseInt(document.getElementById('topup-qty').value) || 0;
+  document.getElementById('topup-total').textContent = 'Rp' + (qty * 750).toLocaleString('id-ID');
+}
+async function doTopup() {
+  const qty = parseInt(document.getElementById('topup-qty').value);
+  if (!qty || qty < 1) { alert('Masukkan jumlah balasan'); return; }
+  const btn = document.getElementById('topup-pay-btn');
+  btn.textContent = 'Memproses...'; btn.disabled = true;
+  try {
+    const resp = await fetch('/api/payment/topup', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ qty, user_id: getUserId(), name: currentUser?.name || '', email: currentUser?.email || '' })
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data.snap_token) { alert(data.error || 'Gagal membuat transaksi'); btn.textContent = 'Bayar Topup'; btn.disabled = false; return; }
+    const loaded = await loadSnapJs(data.client_key);
+    if (!loaded || !window.snap) { alert('Gagal memuat halaman pembayaran.'); btn.textContent = 'Bayar Topup'; btn.disabled = false; return; }
+    window.snap.pay(data.snap_token, {
+      onSuccess: () => { alert('Topup berhasil! ' + qty + ' balasan ditambahkan.'); document.getElementById('topup-modal').classList.remove('open'); location.reload(); },
+      onPending: () => { alert('Pembayaran pending.'); btn.textContent = 'Bayar Topup'; btn.disabled = false; },
+      onError: () => { alert('Pembayaran gagal.'); btn.textContent = 'Bayar Topup'; btn.disabled = false; },
+      onClose: () => { btn.textContent = 'Bayar Topup'; btn.disabled = false; }
+    });
+  } catch(e) { alert('Error: ' + e.message); btn.textContent = 'Bayar Topup'; btn.disabled = false; }
+}
+</script>
+
+<!-- Dashboard Panel Overlay -->
+<div class="dash-overlay" id="dash-overlay">
+  <div class="dash-panel">
+    <div class="dash-panel-header">
+      <h2 id="dash-panel-title">Dashboard</h2>
+      <button class="dash-panel-close" onclick="closeDashPanel()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="dash-panel-body" id="dash-panel-body"></div>
+  </div>
+</div>
+
+<!-- Report Modal -->
+<div id="report-modal" style="position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.4);align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:16px;width:92%;max-width:420px;padding:24px;box-shadow:0 8px 32px rgba(0,0,0,.15)">
+    <h3 style="margin:0 0 4px;font-size:17px;font-weight:700;color:#1f2937">Laporkan Balasan</h3>
+    <p style="margin:0 0 12px;font-size:13px;color:#9CA3AF">Bantu kami meningkatkan kualitas Yunilia</p>
+    <div id="report-preview" style="background:#F3F4F6;border-radius:10px;padding:10px 12px;font-size:12px;color:#6B7280;margin-bottom:14px;line-height:1.5;max-height:60px;overflow:hidden"></div>
+    <div id="report-ai-note" style="font-size:12px;color:#5B2EE6;margin-bottom:12px;line-height:1.5"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:6px 10px;border:1px solid #E5E7EB;border-radius:8px"><input type="radio" name="report-reason" value="Informasi tidak akurat" style="accent-color:#5B2EE6"> Informasi tidak akurat</label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:6px 10px;border:1px solid #E5E7EB;border-radius:8px"><input type="radio" name="report-reason" value="Jawaban tidak sesuai pertanyaan" style="accent-color:#5B2EE6"> Jawaban tidak sesuai pertanyaan</label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:6px 10px;border:1px solid #E5E7EB;border-radius:8px"><input type="radio" name="report-reason" value="Saran berpotensi merugikan" style="accent-color:#5B2EE6"> Saran berpotensi merugikan</label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:6px 10px;border:1px solid #E5E7EB;border-radius:8px"><input type="radio" name="report-reason" value="Konten tidak pantas" style="accent-color:#5B2EE6"> Konten tidak pantas</label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:6px 10px;border:1px solid #E5E7EB;border-radius:8px"><input type="radio" name="report-reason" value="lainnya" style="accent-color:#5B2EE6" onchange="document.getElementById('report-other-input').style.display='block'"> Lainnya</label>
+      <input type="text" id="report-other-input" placeholder="Tulis alasan Anda..." style="display:none;padding:8px 12px;border:1px solid #E5E7EB;border-radius:8px;font-size:13px;font-family:inherit">
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button onclick="closeReportModal()" style="padding:8px 16px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;font-family:inherit">Batal</button>
+      <button onclick="submitReport()" style="padding:8px 16px;border:none;border-radius:8px;background:#EF4444;color:#fff;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit">Kirim Laporan</button>
+    </div>
+  </div>
+</div>
+<style>
+#report-modal { display:none; }
+#report-modal.open { display:flex; }
+#report-modal label:has(input:checked) { border-color:#5B2EE6; background:#F5F3FF; }
+</style>
+
+</body>
+</html>

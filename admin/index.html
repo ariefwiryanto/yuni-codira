@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Yunilia AI</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <style>
+  .detail-panel{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;z-index:1000;background:#fff;box-shadow:-4px 0 24px rgba(0,0,0,.12);display:none;flex-direction:column;transform:translateX(100%);transition:transform .25s ease}
+  .detail-panel.open{display:flex;transform:translateX(0)}
+  .detail-overlay{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.2);display:none}
+  .detail-overlay.open{display:block}
+  .detail-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #E5E7EB;flex-shrink:0}
+  .detail-header h3{margin:0;font-size:17px;font-weight:700}
+  .detail-header button{background:none;border:none;cursor:pointer;padding:4px;color:#9CA3AF;width:28px;height:28px}
+  .detail-header button:hover{color:#374151}
+  .detail-header button svg{width:20px;height:20px}
+  .detail-messages{flex:1;overflow-y:auto;padding:16px 20px}
+  tr.report-active{background:#F3F4F6 !important}
+  .detail-msg{margin-bottom:14px}
+  .detail-msg .detail-msg-role{font-size:12px;font-weight:600;margin-bottom:4px;display:flex;align-items:center}
+  .detail-msg.user .detail-msg-role{color:#5B2EE6}
+  .detail-msg.bot .detail-msg-role{color:#6B7280}
+  .detail-msg .detail-msg-text{font-size:14px;line-height:1.7;padding:10px 14px;border-radius:12px;white-space:pre-wrap;word-break:break-word}
+  .detail-msg.user .detail-msg-text{background:#EDE9FE;color:#374151}
+  .detail-msg.bot .detail-msg-text{background:#F3F4F6;color:#374151}
+  .toggle-track{position:absolute;inset:0;background:#D1D5DB;border-radius:26px;transition:.3s}
+  .toggle-switch input:checked+.toggle-track{background:#5B2EE6}
+  .toggle-dot{position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .toggle-switch input:checked~.toggle-dot{left:25px}
+  </style>
+</head>
+<body>
+
+<!-- Login screen -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">Y</div>
+    <h1>Admin Yunilia AI</h1>
+    <p>Masukkan kata sandi untuk masuk</p>
+    <form onsubmit="return doLogin()">
+      <input type="password" id="login-pass" placeholder="Kata sandi" autofocus>
+      <button type="submit">Masuk</button>
+      <div class="login-error" id="login-error"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin layout -->
+<div class="admin-layout" id="admin-layout" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">Y</div>
+      <span>Yunilia Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-tab="chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Chat
+        <span class="badge" id="chat-badge"></span>
+      </button>
+      <button class="nav-item" data-tab="pembayaran">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Pembayaran
+      </button>
+      <button class="nav-item" data-tab="afiliasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Afiliasi
+      </button>
+      <button class="nav-item" data-tab="users">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4-4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        User
+        <span class="badge" id="user-badge"></span>
+      </button>
+      <button class="nav-item" data-tab="pengunjung">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Pengunjung
+      </button>
+      <button class="nav-item" data-tab="knowledge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        Knowledge
+      </button>
+      <button class="nav-item" data-tab="laporan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        Laporan <span class="badge" id="report-badge" style="background:#EF4444;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px"></span>
+      </button>
+      <button class="nav-item" data-tab="pengaturan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Pengaturan
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button onclick="doLogout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="admin-main">
+
+    <!-- ========== TAB: CHAT ========== -->
+    <section class="tab-content active" id="tab-chat">
+      <div class="page-header">
+        <h1>Riwayat Chat</h1>
+        <div class="header-actions">
+          <input type="text" placeholder="Cari percakapan…" class="search-input" id="chat-search">
+          <select class="filter-select">
+            <option>Semua</option>
+            <option>Hari ini</option>
+            <option>7 hari terakhir</option>
+            <option>30 hari terakhir</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number" id="stat-total-chat">0</div>
+          <div class="stat-label">Total percakapan</div>
+          <div id="stat-total-cost-info" style="font-size:12px;color:#9CA3AF;margin-top:2px">Biaya: —</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-today-chat">0</div>
+          <div class="stat-label">Hari ini</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-active-users">0</div>
+          <div class="stat-label">User aktif</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-avg-msg">0</div>
+          <div class="stat-label">Rata-rata pesan/chat</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-est-tokens" style="font-size:20px">0</div>
+          <div class="stat-label">Estimasi token</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-est-cost" style="font-size:20px">$0</div>
+          <div class="stat-label">Estimasi biaya</div>
+          <div id="stat-est-cost-rp" style="font-size:12px;color:#9CA3AF;margin-top:2px">Rp 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-cost-per-chat" style="font-size:20px">Rp 0</div>
+          <div class="stat-label">Biaya per chat</div>
+          <div id="stat-cost-per-msg" style="font-size:12px;color:#9CA3AF;margin-top:2px">Rp 0/pesan</div>
+        </div>
+      </div>
+
+      <!-- Chat list -->
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Pesan terakhir</th>
+              <th>Jumlah pesan</th>
+              <th>Waktu</th>
+              <th>Kesesuaian</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="chat-table-body">
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Chat detail side panel -->
+      <div class="detail-overlay" id="chat-detail-overlay" onclick="closeChatDetail()"></div>
+      <div class="detail-panel" id="chat-detail">
+        <div class="detail-header">
+          <h3 id="detail-user-name">User</h3>
+          <button onclick="closeChatDetail()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div style="padding:12px 20px;background:#F9FAFB;border-bottom:1px solid #E5E7EB;display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex-shrink:0">
+          <label style="font-size:13px;font-weight:600;color:#374151;white-space:nowrap">Kesesuaian:</label>
+          <input type="range" id="detail-rating-slider" min="0" max="100" value="0" style="width:120px;accent-color:#5B2EE6" oninput="document.getElementById('detail-rating-value').textContent=this.value+'%'">
+          <span id="detail-rating-value" style="font-weight:700;font-size:14px;min-width:40px;color:#5B2EE6">0%</span>
+          <button class="btn-sm" style="color:#fff;background:#5B2EE6;border-color:#5B2EE6" onclick="saveChatEdit()">Simpan</button>
+          <button class="btn-sm danger" onclick="deleteChatFromDetail()">Hapus</button>
+        </div>
+        <div class="detail-messages" id="detail-messages"></div>
+      </div>
+    </section>
+
+    <!-- ========== TAB: PEMBAYARAN ========== -->
+    <section class="tab-content" id="tab-pembayaran">
+      <div class="page-header">
+        <h1>Pembayaran</h1>
+        <div class="header-actions">
+          <select class="filter-select" id="pay-filter">
+            <option>Semua status</option>
+            <option>Berhasil</option>
+            <option>Pending</option>
+            <option>Gagal</option>
+          </select>
+          <select class="filter-select">
+            <option>Semua paket</option>
+            <option>BASIC</option>
+            <option>PRO</option>
+            <option>MAX</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card accent">
+          <div class="stat-number" id="stat-revenue">Rp0</div>
+          <div class="stat-label">Total pendapatan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-transactions">0</div>
+          <div class="stat-label">Total transaksi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-subscribers">0</div>
+          <div class="stat-label">Subscriber aktif</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-pending-pay">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+      </div>
+
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Transaksi</th>
+              <th>User</th>
+              <th>Paket</th>
+              <th>Jumlah</th>
+              <th>Metode</th>
+              <th>Tanggal</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="pay-table-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== TAB: AFILIASI ========== -->
+    <section class="tab-content" id="tab-afiliasi">
+      <div class="page-header">
+        <h1>Program Afiliasi</h1>
+        <div class="header-actions">
+          <button class="btn-primary" onclick="showAddAffiliate()">+ Tambah Afiliasi</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number" id="stat-affiliates">0</div>
+          <div class="stat-label">Total afiliasi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-referrals">0</div>
+          <div class="stat-label">Total referral</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="stat-number" id="stat-commission">Rp0</div>
+          <div class="stat-label">Komisi dibayar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-pending-comm">Rp0</div>
+          <div class="stat-label">Komisi pending</div>
+        </div>
+      </div>
+
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Kode Afiliasi</th>
+              <th>Referral</th>
+              <th>Konversi</th>
+              <th>Komisi</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="aff-table-body">
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Add affiliate modal -->
+      <div class="modal-overlay" id="add-affiliate-modal">
+        <div class="modal-sm">
+          <h3>Tambah Afiliasi Baru</h3>
+          <div class="form-group">
+            <label>Nama</label>
+            <input type="text" id="aff-name" placeholder="Nama lengkap">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="aff-email" placeholder="email@contoh.com">
+          </div>
+          <div class="form-group">
+            <label>Kode Afiliasi</label>
+            <input type="text" id="aff-code" placeholder="Otomatis jika kosong">
+          </div>
+          <div class="form-group">
+            <label>Komisi (%)</label>
+            <input type="number" id="aff-rate" value="20" min="1" max="50">
+          </div>
+          <div class="modal-actions">
+            <button class="btn-secondary" onclick="hideAddAffiliate()">Batal</button>
+            <button class="btn-primary" onclick="saveAffiliate()">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB: USERS ========== -->
+    <section class="tab-content" id="tab-users">
+      <div class="page-header">
+        <h1>User</h1>
+        <div class="header-actions">
+          <input type="text" placeholder="Cari user…" class="search-input" id="user-search" oninput="filterUsers()">
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number" id="stat-total-users">0</div>
+          <div class="stat-label">Total user</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-active-user-count">0</div>
+          <div class="stat-label">User aktif</div>
+        </div>
+      </div>
+
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Email</th>
+              <th>Paket</th>
+              <th>Balasan</th>
+              <th>Sisa</th>
+              <th>Bergabung</th>
+              <th>Login terakhir</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="user-table-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== TAB: PENGUNJUNG ========== -->
+    <section class="tab-content" id="tab-pengunjung">
+      <div class="page-header">
+        <h1>Pengunjung</h1>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label-top">HARI INI</div>
+          <div class="stat-number" id="stat-vis-today">0</div>
+          <div class="stat-label" id="stat-vis-pages">0 halaman dibuka</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label-top">7 HARI TERAKHIR</div>
+          <div class="stat-number" id="stat-vis-7d">0</div>
+          <div class="stat-label">kunjungan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label-top">30 HARI TERAKHIR</div>
+          <div class="stat-number" id="stat-vis-30d">0</div>
+          <div class="stat-label">kunjungan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label-top">SEJAK AWAL</div>
+          <div class="stat-number" id="stat-vis-total">0</div>
+          <div class="stat-label" id="stat-vis-since">-</div>
+        </div>
+      </div>
+
+      <p class="visitor-note">Satu kunjungan = satu orang di satu hari. Bot, pratinjau tautan, dan akun admin tidak dihitung.</p>
+
+      <!-- Chart -->
+      <div class="chart-card">
+        <h3>Pengunjung per hari &middot; 30 hari terakhir</h3>
+        <div class="chart-container" id="visitor-chart"></div>
+        <p class="chart-hint">Arahkan kursor ke batang untuk melihat angkanya.</p>
+      </div>
+
+      <!-- Top pages -->
+      <div class="data-table" style="margin-top:24px">
+        <table>
+          <thead>
+            <tr>
+              <th>Halaman</th>
+              <th>Kunjungan</th>
+              <th>Unik</th>
+              <th>Rata-rata durasi</th>
+            </tr>
+          </thead>
+          <tbody id="pages-table-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== TAB: KNOWLEDGE ========== -->
+    <section class="tab-content" id="tab-knowledge">
+      <div class="page-header">
+        <h1>Knowledge Base</h1>
+        <p class="page-desc">Tambahkan pemikiran, panduan, dan materi dari Bu Yunilia agar AI Yuni bisa belajar dan menjawab lebih akurat.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number" id="stat-kb-total">0</div>
+          <div class="stat-label">Total dokumen</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-kb-chars">0</div>
+          <div class="stat-label">Total karakter</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-kb-updated">-</div>
+          <div class="stat-label">Terakhir diupdate</div>
+        </div>
+      </div>
+
+      <!-- Knowledge entries -->
+      <div class="kb-actions">
+        <button class="btn-primary" onclick="showAddKnowledge()">+ Tambah Pengetahuan</button>
+        <select class="filter-select" id="kb-category-filter">
+          <option value="">Semua kategori</option>
+          <option>Panduan Konsultasi</option>
+          <option>Panduan CODIRA</option>
+          <option>Teori Psikologi</option>
+          <option>Studi Kasus</option>
+          <option>Tips & Insight</option>
+          <option>FAQ</option>
+        </select>
+      </div>
+
+      <div class="kb-list" id="kb-list">
+      </div>
+
+      <!-- Add knowledge modal -->
+      <div class="modal-overlay" id="add-kb-modal">
+        <div class="modal-lg">
+          <div class="modal-header-row">
+            <h3 id="kb-modal-title">Tambah Pengetahuan</h3>
+            <button onclick="hideAddKnowledge()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="form-group">
+            <label>Judul</label>
+            <input type="text" id="kb-title" placeholder="Judul materi atau pemikiran">
+          </div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="kb-category">
+              <option>Panduan Konsultasi</option>
+              <option>Panduan CODIRA</option>
+              <option>Teori Psikologi</option>
+              <option>Studi Kasus</option>
+              <option>Tips & Insight</option>
+              <option>FAQ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Upload File (opsional)</label>
+            <div id="kb-dropzone" style="border:2px dashed var(--border);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:border-color .2s;margin-bottom:8px" onclick="document.getElementById('kb-file').click()" ondragover="event.preventDefault();this.style.borderColor='var(--primary)'" ondragleave="this.style.borderColor='var(--border)'" ondrop="event.preventDefault();this.style.borderColor='var(--border)';handleFileDrop(event)">
+              <div style="font-size:28px;margin-bottom:8px">📄</div>
+              <div style="color:var(--text-secondary)">Klik atau seret file ke sini</div>
+              <div style="color:var(--text-muted);font-size:12px;margin-top:4px">Dokumen, gambar, presentasi, spreadsheet — maks 10MB</div>
+            </div>
+            <input type="file" id="kb-file" style="display:none" accept=".pdf,.docx,.doc,.txt,.md,.csv,.xlsx,.xls,.pptx,.ppt,.json,.xml,.rtf,.jpg,.jpeg,.png,.gif,.webp,.svg,.bmp,.mp3,.wav,.ogg,.mp4,.webm,.zip,.rar,.html,.htm,.odt,.ods,.odp,.epub" onchange="handleFileSelect(this)">
+            <div id="kb-file-info" style="display:none;padding:8px 12px;background:var(--bg-secondary);border-radius:8px;margin-top:8px;display:none">
+              <span id="kb-file-name" style="font-weight:500"></span>
+              <span id="kb-file-size" style="color:var(--text-muted);margin-left:8px"></span>
+              <button onclick="clearFileUpload()" style="float:right;background:none;border:none;color:var(--danger);cursor:pointer;font-size:16px">✕</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Konten <span id="kb-content-label" style="color:var(--text-muted);font-weight:normal">(atau tuliskan manual)</span></label>
+            <textarea id="kb-content" rows="12" placeholder="Tuliskan pemikiran, panduan, atau materi dari Bu Yunilia di sini. AI Yuni akan belajar dari konten ini untuk menjawab pertanyaan user dengan lebih akurat dan sesuai pendekatan Bu Yunilia."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Tag (pisahkan dengan koma)</label>
+            <input type="text" id="kb-tags" placeholder="cemas, overthinking, remaja">
+          </div>
+          <div class="modal-actions">
+            <button class="btn-secondary" onclick="hideAddKnowledge()">Batal</button>
+            <button class="btn-primary" id="kb-save-btn" onclick="saveKnowledge()">Simpan</button>
+            <input type="hidden" id="kb-edit-id" value="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Laporan -->
+    <section class="tab-content" id="tab-laporan">
+      <div class="content-header">
+        <h1>Laporan Pengguna</h1>
+        <p>Balasan Yunilia yang dilaporkan oleh pengguna</p>
+      </div>
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Isi Balasan</th>
+              <th>Alasan</th>
+              <th>Pengguna</th>
+              <th>Chat</th>
+              <th>Waktu</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="report-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pengaturan -->
+    <section class="tab-content" id="tab-pengaturan">
+      <div class="content-header">
+        <h1>Pengaturan</h1>
+        <p>Kelola fitur dan tampilan situs</p>
+      </div>
+      <div class="content-body" style="max-width:600px">
+        <div class="dp-card" style="background:#F9FAFB;border-radius:14px;padding:20px;margin-bottom:16px">
+          <h3 style="font-size:15px;font-weight:600;margin:0 0 16px;color:#1F2937">Fitur Chat</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #E5E7EB">
+            <div>
+              <div style="font-weight:600;font-size:14px;color:#374151">Audio (Text-to-Speech)</div>
+              <div style="font-size:13px;color:#6B7280;margin-top:2px">Tampilkan tombol dengarkan pada balasan Yunilia</div>
+            </div>
+            <label class="toggle-switch" style="position:relative;display:inline-block;width:48px;height:26px;cursor:pointer">
+              <input type="checkbox" id="setting-audio" onchange="saveSetting('audio_enabled', this.checked ? '1' : '0')" style="opacity:0;width:0;height:0;position:absolute">
+              <span class="toggle-track"></span>
+              <span class="toggle-dot"></span>
+            </label>
+          </div>
+        </div>
+        <div id="settings-status" style="font-size:13px;color:#059669;display:none;margin-top:8px">Tersimpan!</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// --- Auth ---
+const ADMIN_HASH = 'ade5c4e459201d019fd4d955fb66248d3485f1ae6fca2d008019f7824bc1c976';
+let adminToken = '';
+
+async function hashPass(p) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+}
+async function doLogin() {
+  const pass = document.getElementById('login-pass').value;
+  const h = await hashPass(pass);
+  if (h === ADMIN_HASH) {
+    adminToken = h;
+    sessionStorage.setItem('yuni-admin', h);
+    showAdmin();
+  } else {
+    document.getElementById('login-error').textContent = 'Kata sandi salah';
+  }
+  return false;
+}
+function doLogout() { sessionStorage.removeItem('yuni-admin'); location.reload(); }
+function showAdmin() {
+  adminToken = sessionStorage.getItem('yuni-admin');
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('admin-layout').style.display = 'flex';
+  loadAllData();
+}
+if (sessionStorage.getItem('yuni-admin')) showAdmin();
+
+async function api(path, opts = {}) {
+  const r = await fetch('/api' + path, { ...opts, headers: { 'Content-Type': 'application/json', 'X-Admin-Token': adminToken, ...(opts.headers || {}) } });
+  return r.json();
+}
+
+// --- Tab nav ---
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+async function loadAllData() {
+  const stats = await api('/admin/stats');
+  loadChatStats(stats.chat);
+  loadPaymentStats(stats.payment);
+  loadAffiliateStats(stats.affiliate);
+  loadVisitorStats(stats.visitor);
+  loadKBStats(stats.knowledge);
+  loadUserStats(stats.user);
+  loadReportStats(stats.report);
+  loadChats();
+  loadPayments();
+  loadAffiliates();
+  loadVisitors();
+  loadKnowledge();
+  loadUsers();
+  loadReports();
+  loadSettings();
+}
+
+function fmtRp(n) { return 'Rp' + Number(n).toLocaleString('id-ID'); }
+function fmtDate(d) { if (!d) return '-'; const dt = new Date(d); return dt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); }
+function timeAgo(d) {
+  if (!d) return '-';
+  const diff = Date.now() - new Date(d.replace(' ','T') + 'Z').getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 60) return mins + ' menit lalu';
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + ' jam lalu';
+  return Math.floor(hrs / 24) + ' hari lalu';
+}
+
+// --- Chat ---
+function loadChatStats(s) {
+  document.getElementById('stat-total-chat').textContent = s.total;
+  document.getElementById('stat-today-chat').textContent = s.today;
+  document.getElementById('stat-active-users').textContent = s.activeUsers;
+  document.getElementById('stat-avg-msg').textContent = s.avgMsg;
+  document.getElementById('stat-est-tokens').textContent = s.estTokens ? (s.estTokens > 999999 ? (s.estTokens/1e6).toFixed(1)+'M' : s.estTokens > 999 ? (s.estTokens/1e3).toFixed(1)+'K' : s.estTokens) : '0';
+  document.getElementById('stat-est-cost').textContent = '$' + (s.estCostUsd || 0).toFixed(3);
+  const rp = Math.round((s.estCostUsd || 0) * 16200);
+  document.getElementById('stat-est-cost-rp').textContent = 'Rp ' + rp.toLocaleString('id-ID');
+  document.getElementById('stat-total-cost-info').textContent = 'Biaya: $' + (s.estCostUsd||0).toFixed(3) + ' (Rp ' + rp.toLocaleString('id-ID') + ')';
+  const costPerChat = s.total > 0 ? Math.round(rp / s.total) : 0;
+  document.getElementById('stat-cost-per-chat').textContent = 'Rp ' + costPerChat.toLocaleString('id-ID');
+  const totalMsgs = Math.round(s.avgMsg * s.total);
+  const costPerMsg = totalMsgs > 0 ? Math.round(rp / totalMsgs) : 0;
+  document.getElementById('stat-cost-per-msg').textContent = 'Rp ' + costPerMsg.toLocaleString('id-ID') + '/pesan';
+  document.getElementById('chat-badge').textContent = s.today || '';
+}
+async function loadChats() {
+  const rows = await api('/admin/chats');
+  const tbody = document.getElementById('chat-table-body');
+  tbody.innerHTML = rows.map(c => {
+    const ratingColor = c.rating == null ? '#9CA3AF' : c.rating >= 80 ? '#10B981' : c.rating >= 50 ? '#F59E0B' : '#EF4444';
+    const ratingText = c.rating == null ? '—' : c.rating + '%';
+    return `
+    <tr style="cursor:pointer" onclick="openChat(${c.id})">
+      <td><strong>${c.user_label}</strong>${c.user_email ? '<br><small style="color:var(--text-muted)">' + c.user_email + '</small>' : ''}</td>
+      <td class="text-truncate">${c.last_msg || '-'}</td>
+      <td>${c.msg_count}</td>
+      <td>${timeAgo(c.updated_at)}</td>
+      <td><span style="font-weight:600;color:${ratingColor}">${ratingText}</span></td>
+      <td><span class="status-badge ${c.status}">${c.status}</span></td>
+      <td>
+        <button class="btn-sm" onclick="event.stopPropagation();openChat(${c.id})">Lihat</button>
+        <button class="btn-sm danger" onclick="event.stopPropagation();deleteChat(${c.id})" style="margin-left:4px">Hapus</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7" class="text-muted" style="text-align:center;padding:32px">Belum ada percakapan</td></tr>';
+}
+let currentChatId = null;
+async function openChat(id) {
+  currentChatId = id;
+  const data = await api('/admin/chats/' + id);
+  if (!data.chat) return;
+  document.getElementById('detail-user-name').textContent = data.chat.user_label;
+  const rating = data.chat.rating != null ? data.chat.rating : 0;
+  document.getElementById('detail-rating-slider').value = rating;
+  document.getElementById('detail-rating-value').textContent = (data.chat.rating != null ? rating + '%' : '—');
+  const container = document.getElementById('detail-messages');
+  container.innerHTML = data.messages.length ? data.messages.map(m => `
+    <div class="detail-msg ${m.role === 'user' ? 'user' : 'bot'}">
+      <div class="detail-msg-role">${m.role === 'user' ? data.chat.user_label : 'Yunilia'}${m.role === 'assistant' ? ' <button class="btn-sm" onclick="editMsg(this,'+m.id+')" style="font-size:11px;padding:2px 8px;margin-left:6px">Edit</button>' : ''}</div>
+      <div class="detail-msg-text" id="msg-text-${m.id}" data-raw="${m.content.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${m.content}</div>
+    </div>
+  `).join('') : '<p class="text-muted">Belum ada pesan.</p>';
+  document.getElementById('chat-detail').classList.add('open');
+  document.getElementById('chat-detail-overlay').classList.add('open');
+}
+function closeChatDetail() {
+  document.getElementById('chat-detail').classList.remove('open');
+  document.getElementById('chat-detail-overlay').classList.remove('open');
+  document.querySelectorAll('tr.report-active').forEach(r => r.classList.remove('report-active'));
+  currentChatId = null;
+}
+function editMsg(btn, msgId) {
+  const el = document.getElementById('msg-text-' + msgId);
+  if (btn.textContent === 'Edit') {
+    const text = el.getAttribute('data-raw') || el.innerText;
+    const ta = document.createElement('textarea');
+    ta.style.cssText = 'width:100%;min-height:120px;border:1px solid #D1D5DB;border-radius:8px;padding:10px;font-size:13px;font-family:inherit;resize:vertical;line-height:1.6';
+    ta.value = text;
+    const actions = document.createElement('div');
+    actions.style.cssText = 'margin-top:8px;display:flex;gap:6px';
+    actions.innerHTML = '<button class="btn-sm" style="color:#fff;background:#5B2EE6;border-color:#5B2EE6" onclick="saveMsg('+msgId+')">Simpan</button><button class="btn-sm" onclick="openChat(currentChatId)">Batal</button>';
+    el.innerHTML = '';
+    el.appendChild(ta);
+    el.appendChild(actions);
+    ta.focus();
+    btn.textContent = 'Batal';
+  } else {
+    openChat(currentChatId);
+  }
+}
+async function saveMsg(msgId) {
+  const ta = document.querySelector('#msg-text-' + msgId + ' textarea');
+  if (!ta) return;
+  await api('/admin/messages/' + msgId, { method: 'PUT', body: JSON.stringify({ content: ta.value }) });
+  openChat(currentChatId);
+}
+async function saveChatEdit() {
+  if (!currentChatId) return;
+  const rating = parseInt(document.getElementById('detail-rating-slider').value);
+  const status = document.getElementById('detail-status-select').value;
+  await api('/admin/chats/' + currentChatId, { method: 'PUT', body: JSON.stringify({ rating, status }) });
+  document.getElementById('detail-rating-value').textContent = rating + '%';
+  loadChats();
+}
+async function deleteChat(id) {
+  if (!confirm('Hapus percakapan ini beserta semua pesannya?')) return;
+  await api('/admin/chats/' + id, { method: 'DELETE' });
+  loadChats();
+  loadAllData();
+}
+async function deleteChatFromDetail() {
+  if (!currentChatId) return;
+  if (!confirm('Hapus percakapan ini beserta semua pesannya?')) return;
+  await api('/admin/chats/' + currentChatId, { method: 'DELETE' });
+  closeChatDetail();
+  loadChats();
+  loadAllData();
+}
+
+// --- Payments ---
+function loadPaymentStats(s) {
+  document.getElementById('stat-revenue').textContent = fmtRp(s.revenue);
+  document.getElementById('stat-transactions').textContent = s.transactions;
+  document.getElementById('stat-subscribers').textContent = s.subscribers;
+  document.getElementById('stat-pending-pay').textContent = s.pending;
+}
+async function loadPayments() {
+  const rows = await api('/admin/payments');
+  const tbody = document.getElementById('pay-table-body');
+  tbody.innerHTML = rows.map(p => `
+    <tr>
+      <td><code>${p.order_id}</code></td>
+      <td>${p.user_label || '-'}</td>
+      <td><span class="plan-badge ${p.plan.toLowerCase()}">${p.plan}</span></td>
+      <td>${fmtRp(p.amount)}</td>
+      <td>${p.method || '-'}</td>
+      <td>${fmtDate(p.created_at)}</td>
+      <td><span class="status-badge ${p.status}">${p.status}</span></td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" class="text-muted" style="text-align:center;padding:32px">Belum ada transaksi</td></tr>';
+}
+
+// --- Affiliates ---
+function loadAffiliateStats(s) {
+  document.getElementById('stat-affiliates').textContent = s.total;
+  document.getElementById('stat-referrals').textContent = s.referrals;
+  document.getElementById('stat-commission').textContent = fmtRp(s.paidComm);
+  document.getElementById('stat-pending-comm').textContent = fmtRp(s.pendingComm);
+}
+async function loadAffiliates() {
+  const rows = await api('/admin/affiliates');
+  const tbody = document.getElementById('aff-table-body');
+  tbody.innerHTML = rows.map(a => `
+    <tr>
+      <td><strong>${a.name}</strong></td>
+      <td><code>${a.code}</code></td>
+      <td>${a.referral_count}</td>
+      <td>${a.conversions}</td>
+      <td>${fmtRp(a.total_commission)}</td>
+      <td><span class="status-badge ${a.status}">${a.status}</span></td>
+      <td><button class="btn-sm danger" onclick="deleteAffiliate(${a.id})">Hapus</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" class="text-muted" style="text-align:center;padding:32px">Belum ada afiliasi</td></tr>';
+}
+function showAddAffiliate() { document.getElementById('add-affiliate-modal').classList.add('open'); }
+function hideAddAffiliate() { document.getElementById('add-affiliate-modal').classList.remove('open'); }
+async function saveAffiliate() {
+  const data = {
+    name: document.getElementById('aff-name').value.trim(),
+    email: document.getElementById('aff-email').value.trim(),
+    code: document.getElementById('aff-code').value.trim(),
+    rate: parseInt(document.getElementById('aff-rate').value) || 20,
+  };
+  if (!data.name) { alert('Nama wajib diisi'); return; }
+  await api('/admin/affiliates', { method: 'POST', body: JSON.stringify(data) });
+  hideAddAffiliate();
+  loadAffiliates();
+  loadAllData();
+}
+async function deleteAffiliate(id) {
+  if (!confirm('Hapus afiliasi ini?')) return;
+  await api('/admin/affiliates/' + id, { method: 'DELETE' });
+  loadAffiliates();
+}
+
+// --- Visitors ---
+function loadVisitorStats(s) {
+  document.getElementById('stat-vis-today').textContent = s.today;
+  document.getElementById('stat-vis-pages').textContent = s.pages + ' halaman dibuka';
+  document.getElementById('stat-vis-7d').textContent = s.d7;
+  document.getElementById('stat-vis-30d').textContent = s.d30;
+  document.getElementById('stat-vis-total').textContent = s.total;
+  document.getElementById('stat-vis-since').textContent = s.since !== '-' ? 'mulai ' + s.since : '-';
+}
+async function loadVisitors() {
+  const data = await api('/admin/visitors');
+  const days = data.days || [];
+
+  const allDays = [];
+  const today = new Date();
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const label = d.getDate() + ' ' + ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][d.getMonth()];
+    const found = days.find(r => r.day === key);
+    allDays.push({ label, value: found ? found.visitors : 0, isToday: i === 0 });
+  }
+
+  const maxVal = Math.max(...allDays.map(d => d.value), 1);
+  const chart = document.getElementById('visitor-chart');
+  chart.innerHTML = '<div class="chart-bars">' + allDays.map((d, i) => {
+    const h = Math.max((d.value / maxVal) * 200, d.value > 0 ? 4 : 1);
+    return `<div class="chart-bar-wrap" title="${d.label}: ${d.value} kunjungan">
+      <div class="chart-bar${d.isToday ? ' today' : ''}" style="height:${h}px"></div>
+      ${i % 5 === 0 || d.isToday ? `<span class="chart-label">${d.isToday ? 'Hari ini' : d.label}</span>` : ''}
+    </div>`;
+  }).join('') + '</div>';
+
+  const topPages = data.topPages || [];
+  document.getElementById('pages-table-body').innerHTML = topPages.map(p => `
+    <tr><td><code>${p.page}</code></td><td>${p.visits}</td><td>${p.uniques}</td><td>-</td></tr>
+  `).join('') || '<tr><td colspan="4" class="text-muted" style="text-align:center;padding:32px">Belum ada data</td></tr>';
+}
+
+// --- Knowledge ---
+function loadKBStats(s) {
+  document.getElementById('stat-kb-total').textContent = s.total;
+  document.getElementById('stat-kb-chars').textContent = Number(s.chars).toLocaleString('id-ID');
+  document.getElementById('stat-kb-updated').textContent = fmtDate(s.updated);
+}
+async function loadKnowledge() {
+  const rows = await api('/admin/knowledge');
+  const list = document.getElementById('kb-list');
+  list.innerHTML = rows.map(k => {
+    const tags = (k.tags || '').split(',').filter(Boolean);
+    const fileIcon = k.file_name ? `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:var(--bg-secondary);border-radius:6px;font-size:12px;color:var(--text-secondary)">📎 ${k.file_name}</span>` : '';
+    return `
+    <div class="kb-card" style="cursor:pointer" onclick="openEditKB(${k.id})">
+      <div class="kb-card-header">
+        <span class="kb-category">${k.category}</span>
+        <span class="kb-date">${fmtDate(k.updated_at)}</span>
+      </div>
+      <h3 class="kb-title">${k.title}</h3>
+      ${fileIcon}
+      <p class="kb-preview">${k.preview || ''}</p>
+      <div class="kb-footer">
+        <div class="kb-tags">${tags.map(t => `<span class="kb-tag">${t.trim()}</span>`).join('')}</div>
+        <div class="kb-meta">${Number(k.chars).toLocaleString('id-ID')} karakter</div>
+      </div>
+      <div class="kb-card-actions">
+        <button class="btn-sm" style="color:var(--primary);border-color:var(--primary)" onclick="event.stopPropagation();openEditKB(${k.id})">Edit</button>
+        <button class="btn-sm danger" onclick="event.stopPropagation();deleteKB(${k.id})">Hapus</button>
+      </div>
+    </div>`;
+  }).join('') || '<p class="text-muted">Belum ada pengetahuan. Tambahkan agar AI Yuni belajar dari pemikiran Bu Yunilia.</p>';
+}
+let pendingFile = null;
+
+function handleFileSelect(input) {
+  if (input.files.length) attachFile(input.files[0]);
+}
+function handleFileDrop(e) {
+  if (e.dataTransfer.files.length) attachFile(e.dataTransfer.files[0]);
+}
+function attachFile(file) {
+  if (file.size > 10 * 1024 * 1024) { alert('File terlalu besar (maks 10MB)'); return; }
+  pendingFile = file;
+  document.getElementById('kb-file-info').style.display = 'block';
+  document.getElementById('kb-file-name').textContent = file.name;
+  document.getElementById('kb-file-size').textContent = '(' + (file.size / 1024).toFixed(0) + ' KB)';
+  if (!document.getElementById('kb-title').value.trim()) {
+    document.getElementById('kb-title').value = file.name.replace(/\.[^.]+$/, '');
+  }
+}
+function clearFileUpload() {
+  pendingFile = null;
+  document.getElementById('kb-file').value = '';
+  document.getElementById('kb-file-info').style.display = 'none';
+}
+
+function showAddKnowledge() {
+  document.getElementById('kb-modal-title').textContent = 'Tambah Pengetahuan';
+  document.getElementById('kb-edit-id').value = '';
+  document.getElementById('kb-title').value = '';
+  document.getElementById('kb-content').value = '';
+  document.getElementById('kb-tags').value = '';
+  document.getElementById('kb-category').value = 'Panduan Konsultasi';
+  document.getElementById('kb-save-btn').textContent = 'Simpan';
+  document.getElementById('add-kb-modal').classList.add('open');
+}
+async function openEditKB(id) {
+  try {
+    const row = await api('/admin/knowledge/' + id);
+    document.getElementById('kb-modal-title').textContent = 'Edit Pengetahuan';
+    document.getElementById('kb-edit-id').value = id;
+    document.getElementById('kb-title').value = row.title || '';
+    document.getElementById('kb-category').value = row.category || 'Panduan Konsultasi';
+    document.getElementById('kb-content').value = row.content || '';
+    document.getElementById('kb-tags').value = row.tags || '';
+    document.getElementById('kb-save-btn').textContent = 'Simpan Perubahan';
+    document.getElementById('add-kb-modal').classList.add('open');
+  } catch (e) { alert('Gagal memuat: ' + e.message); }
+}
+function hideAddKnowledge() {
+  document.getElementById('add-kb-modal').classList.remove('open');
+  document.getElementById('kb-edit-id').value = '';
+  clearFileUpload();
+}
+async function saveKnowledge() {
+  const title = document.getElementById('kb-title').value.trim();
+  const category = document.getElementById('kb-category').value;
+  const content = document.getElementById('kb-content').value.trim();
+  const tags = document.getElementById('kb-tags').value.trim();
+
+  if (!title) { alert('Judul wajib diisi'); return; }
+  if (!content && !pendingFile) { alert('Isi konten atau upload file.'); return; }
+
+  const btn = document.getElementById('kb-save-btn');
+  btn.disabled = true; btn.textContent = 'Menyimpan...';
+
+  try {
+    const editId = document.getElementById('kb-edit-id').value;
+    if (editId) {
+      await api('/admin/knowledge/' + editId, { method: 'PUT', body: JSON.stringify({ title, category, content, tags }) });
+    } else if (pendingFile) {
+      const fd = new FormData();
+      fd.append('file', pendingFile);
+      fd.append('title', title);
+      fd.append('category', category);
+      fd.append('content', content);
+      fd.append('tags', tags);
+      await fetch('/api/admin/knowledge/upload', {
+        method: 'POST',
+        headers: { 'X-Admin-Token': adminToken },
+        body: fd,
+      });
+    } else {
+      await api('/admin/knowledge', { method: 'POST', body: JSON.stringify({ title, category, content, tags }) });
+    }
+    document.getElementById('kb-title').value = '';
+    document.getElementById('kb-content').value = '';
+    document.getElementById('kb-tags').value = '';
+    clearFileUpload();
+    hideAddKnowledge();
+    loadKnowledge();
+    loadAllData();
+  } catch (e) {
+    alert('Gagal menyimpan: ' + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Simpan';
+  }
+}
+async function deleteKB(id) {
+  if (!confirm('Hapus pengetahuan ini?')) return;
+  await api('/admin/knowledge/' + id, { method: 'DELETE' });
+  loadKnowledge();
+  loadAllData();
+}
+
+// --- Users ---
+let allUsers = [];
+function loadUserStats(s) {
+  if (!s) return;
+  document.getElementById('stat-total-users').textContent = s.total;
+  document.getElementById('stat-active-user-count').textContent = s.active;
+  document.getElementById('user-badge').textContent = s.total || '';
+}
+function loadReportStats(s) {
+  document.getElementById('report-badge').textContent = s.baru || '';
+}
+async function loadReports() {
+  const rows = await api('/admin/reports');
+  const tbody = document.getElementById('report-table-body');
+  tbody.innerHTML = rows.length ? rows.map(r => {
+    const statusColor = r.status === 'baru' ? '#EF4444' : r.status === 'ditinjau' ? '#F59E0B' : '#10B981';
+    const userName = r.user_name || 'Anonim';
+    const chatLink = r.chat_id ? `<a href="#" onclick="event.preventDefault();document.querySelectorAll('tr.report-active').forEach(x=>x.classList.remove('report-active'));this.closest('tr').classList.add('report-active');openChat(${r.chat_id})" style="color:#5B2EE6;font-size:12px">Lihat</a>` : '-';
+    const fullDate = r.created_at ? new Date(r.created_at).toLocaleString('id-ID', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '-';
+    return `<tr>
+      <td style="max-width:300px;white-space:pre-wrap;word-break:break-word;font-size:13px">${(r.message_text||'').replace(/</g,'&lt;')}</td>
+      <td style="font-size:12px">${(r.reason||'-').replace(/</g,'&lt;')}</td>
+      <td style="font-size:12px">${userName}</td>
+      <td>${chatLink}</td>
+      <td style="font-size:12px;white-space:nowrap" title="${r.created_at||''}">${fullDate}</td>
+      <td><span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;background:${statusColor}20;color:${statusColor}">${r.status}</span></td>
+      <td style="white-space:nowrap">
+        <select onchange="updateReport(${r.id},this.value)" style="font-size:11px;padding:2px 4px;border:1px solid #E5E7EB;border-radius:4px">
+          <option value="baru"${r.status==='baru'?' selected':''}>Baru</option>
+          <option value="ditinjau"${r.status==='ditinjau'?' selected':''}>Ditinjau</option>
+          <option value="selesai"${r.status==='selesai'?' selected':''}>Selesai</option>
+        </select>
+        <button class="btn-sm" onclick="deleteReport(${r.id})" style="color:#EF4444;border-color:#EF4444;margin-left:4px;font-size:11px;padding:2px 6px">Hapus</button>
+      </td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="7" style="text-align:center;color:#9CA3AF;padding:24px">Belum ada laporan</td></tr>';
+}
+async function updateReport(id, status) {
+  await api('/admin/reports/' + id, { method: 'PUT', body: JSON.stringify({ status }) });
+  loadReports();
+  loadAllData();
+}
+async function deleteReport(id) {
+  if (!confirm('Hapus laporan ini?')) return;
+  await api('/admin/reports/' + id, { method: 'DELETE' });
+  loadReports();
+  loadAllData();
+}
+
+async function loadUsers() {
+  allUsers = await api('/admin/users');
+  renderUsers(allUsers);
+}
+function renderUsers(rows) {
+  const tbody = document.getElementById('user-table-body');
+  const limits = { free: 15, basic: 300, pro: 1500, premium: 3000 };
+  tbody.innerHTML = rows.map(u => {
+    const plan = u.current_plan || 'free';
+    const limit = limits[plan] || 15;
+    const used = u.replies_this_cycle || 0;
+    const sisa = Math.max(limit - used, 0);
+    return `
+    <tr>
+      <td><strong>${u.name || '-'}</strong></td>
+      <td>${u.email || '-'}</td>
+      <td><span class="plan-badge ${plan}">${plan}</span></td>
+      <td>${used} / ${limit}</td>
+      <td>${sisa}</td>
+      <td>${fmtDate(u.created_at)}</td>
+      <td>${fmtDate(u.last_login)}</td>
+      <td><span class="status-badge ${u.status}">${u.status}</span></td>
+      <td>
+        <button class="btn-sm ${u.status === 'aktif' ? 'danger' : ''}" onclick="toggleUser('${u.user_id}', '${u.status === 'aktif' ? 'nonaktif' : 'aktif'}')">${u.status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="9" class="text-muted" style="text-align:center;padding:32px">Belum ada user terdaftar</td></tr>';
+}
+async function toggleUser(userId, newStatus) {
+  const label = newStatus === 'nonaktif' ? 'Nonaktifkan user ini?' : 'Aktifkan kembali user ini?';
+  if (!confirm(label)) return;
+  await api('/admin/users/' + encodeURIComponent(userId), { method: 'PUT', body: JSON.stringify({ status: newStatus }) });
+  loadUsers();
+  loadAllData();
+}
+function filterUsers() {
+  const q = document.getElementById('user-search').value.toLowerCase();
+  if (!q) return renderUsers(allUsers);
+  renderUsers(allUsers.filter(u => (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q)));
+}
+
+// --- Settings ---
+async function loadSettings() {
+  try {
+    const data = await api('/admin/settings');
+    document.getElementById('setting-audio').checked = data.audio_enabled === '1';
+  } catch(e) { console.error(e); }
+}
+
+async function saveSetting(key, value) {
+  try {
+    await api('/admin/settings', { method: 'PUT', body: JSON.stringify({ [key]: value }) });
+    const st = document.getElementById('settings-status');
+    st.style.display = 'block';
+    setTimeout(() => st.style.display = 'none', 2000);
+  } catch(e) { console.error(e); }
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+});
+</script>
+
+</body>
+</html>
