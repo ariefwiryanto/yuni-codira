@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const pathMod = require('path');
 const db = require('./db');
+const { MsEdgeTTS } = require('msedge-tts');
 
 const UPLOAD_DIR = pathMod.join(__dirname, 'uploads');
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -865,6 +866,33 @@ const server = http.createServer(async (req, res) => {
         db.prepare("DELETE FROM chats WHERE session_id LIKE ?").run(userId + '%');
       }
       return json(res, { ok: true });
+    }
+
+    // === PUBLIC: Text-to-Speech via Edge TTS ===
+    if (req.method === 'POST' && path === '/tts') {
+      const body = await readBody(req);
+      let parsed;
+      try { parsed = JSON.parse(body); } catch { return json(res, { error: 'Bad JSON' }, 400); }
+      const text = (parsed.text || '').slice(0, 2000);
+      if (!text) return json(res, { error: 'text required' }, 400);
+      try {
+        const tts = new MsEdgeTTS();
+        await tts.setMetadata('id-ID-GadisNeural', 'audio-24khz-48kbitrate-mono-mp3');
+        const { audioStream } = await tts.toStream(text);
+        const chunks = [];
+        for await (const chunk of audioStream) chunks.push(chunk);
+        const buf = Buffer.concat(chunks);
+        res.writeHead(200, {
+          'Content-Type': 'audio/mpeg',
+          'Content-Length': buf.length,
+          'Cache-Control': 'public, max-age=3600'
+        });
+        res.end(buf);
+      } catch (ttsErr) {
+        console.error('TTS error:', ttsErr.message);
+        json(res, { error: 'TTS failed' }, 500);
+      }
+      return;
     }
 
     // 404
