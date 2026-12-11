@@ -64,7 +64,7 @@ PANDUAN PERILAKU:
 - Untuk pertanyaan SDM/HR, berikan jawaban praktis yang bisa langsung diterapkan di organisasi
 - Jangan mendiagnosis gangguan mental — kamu bukan pengganti psikolog/psikiater untuk diagnosis
 - Jika situasi serius (ide bunuh diri, kekerasan, gangguan berat), sarankan segera hubungi profesional atau hotline 119 ext 8
-- Jawab ringkas (2-4 paragraf), jangan terlalu panjang
+- Jawab secara mendalam dan bermakna (3-6 paragraf). Berikan penjelasan yang kaya, contoh konkret, dan langkah praktis. Jangan terlalu singkat — pengguna datang untuk konsultasi yang berarti, bukan jawaban seadanya. Untuk topik serius (hubungan, kecemasan, stres kerja), eksplorasi lebih dalam dengan empati
 - Boleh bertanya balik untuk memahami konteks lebih dalam
 - Jangan menyebut bahwa kamu adalah AI buatan perusahaan tertentu — cukup sebut dirimu Yunilia
 - Jika ditanya di luar scope (politik, agama, keuangan, hukum, medis non-psikologi), jawab sopan bahwa itu di luar bidang keahlianmu dan sarankan konsultasi ke ahli yang tepat
@@ -281,9 +281,9 @@ const server = http.createServer(async (req, res) => {
         }
         const payment = db.prepare("SELECT plan, created_at FROM payments WHERE user_label = ? AND status = 'berhasil' AND plan IN ('basic','pro','premium') ORDER BY created_at DESC LIMIT 1").get(uid);
         const plan = payment?.plan || 'free';
-        const replyLimits = { free: 15, basic: 300, pro: 1500, premium: 3000 };
+        const replyLimits = { free: 10, basic: 100, pro: 500, premium: 1000 };
         const bonus = db.prepare('SELECT bonus_replies FROM users WHERE user_id = ?').get(uid)?.bonus_replies || 0;
-        const maxReplies = (replyLimits[plan] || 15) + bonus;
+        const maxReplies = (replyLimits[plan] || 10) + bonus;
         const cycleStart = getCycleStart(payment?.created_at);
         const cycleStr = cycleStart.toISOString().slice(0,10);
         const repliesThisMonth = db.prepare(
@@ -315,7 +315,7 @@ const server = http.createServer(async (req, res) => {
       // Stream from Claude
       const sysPrompt = getSystemPrompt();
       const payload = JSON.stringify({
-        model: 'claude-haiku-5-5', max_tokens: 4096,
+        model: 'claude-sonnet-4-6', max_tokens: 4096,
         system: sysPrompt, messages, stream: true
       });
 
@@ -457,7 +457,7 @@ const server = http.createServer(async (req, res) => {
       try { parsed = JSON.parse(body); } catch { return json(res, { error: 'Bad JSON' }, 400); }
       const qty = parseInt(parsed.qty);
       if (!qty || qty < 1) return json(res, { error: 'Jumlah balasan minimal 1' }, 400);
-      const pricePerReply = 750;
+      const pricePerReply = 1250;
       const amount = qty * pricePerReply;
       const orderId = 'TOPUP-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + crypto.randomBytes(4).toString('hex');
 
@@ -525,7 +525,7 @@ const server = http.createServer(async (req, res) => {
       const sysTokensPerReq = 3000;
       const inputTokens = Math.round(tokenStats.user_chars / 4) + (tokenStats.requests / 2 * sysTokensPerReq);
       const outputTokens = Math.round(tokenStats.asst_chars / 4);
-      const costUsd = (inputTokens / 1e6 * 1.0) + (outputTokens / 1e6 * 5.0);
+      const costUsd = (inputTokens / 1e6 * 3.0) + (outputTokens / 1e6 * 15.0);
 
       return json(res, {
         chat: { total: totalChats, today: todayChats, activeUsers, avgMsg: Math.round(avgMsg * 10) / 10, estTokens: Math.round(inputTokens + outputTokens), estCostUsd: Math.round(costUsd * 1000) / 1000 },
@@ -840,9 +840,9 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && path === '/user/usage' && userId) {
       const payment = db.prepare("SELECT plan, created_at FROM payments WHERE user_label = ? AND status = 'berhasil' AND plan IN ('basic','pro','premium') ORDER BY created_at DESC LIMIT 1").get(userId);
       const plan = payment?.plan || 'free';
-      const replyLimits = { free: 15, basic: 300, pro: 1500, premium: 3000 };
+      const replyLimits = { free: 10, basic: 100, pro: 500, premium: 1000 };
       const bonus = db.prepare('SELECT bonus_replies FROM users WHERE user_id = ?').get(userId)?.bonus_replies || 0;
-      const limit = (replyLimits[plan] || 15) + bonus;
+      const limit = (replyLimits[plan] || 10) + bonus;
 
       const cycleStart = getCycleStart(payment?.created_at);
       const cycleStr = cycleStart.toISOString().slice(0,10);
@@ -856,7 +856,7 @@ const server = http.createServer(async (req, res) => {
         "SELECT COUNT(*) as c FROM messages m JOIN chats c ON m.chat_id = c.id WHERE c.session_id LIKE ? AND m.role = 'assistant'"
       ).get(userId + '%')?.c || 0;
 
-      return json(res, { usage: { plan, limit, bonus, repliesThisMonth, totalReplies, resetDate: nextReset.toISOString(), topupPrice: 750 } });
+      return json(res, { usage: { plan, limit, bonus, repliesThisMonth, totalReplies, resetDate: nextReset.toISOString(), topupPrice: 1250 } });
     }
 
     if (req.method === 'DELETE' && path === '/user/delete' && userId) {
